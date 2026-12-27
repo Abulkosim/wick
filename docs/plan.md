@@ -280,6 +280,8 @@ Design in [agents.md](agents.md). Wick keeps the computer awake while coding age
 - [x] **11.10 Release v0.9.1.** The Windows console `wick` (11.9) and the dependency updates.
   Verify: full release flow; the tag build's macOS job runs `updater_install` on the signed archive.
   - Published 2026-11-21. Details in docs/verification.md.
+- [ ] **11.11 Release v0.9.2.** Four state fixes (History totals, recovered triggers, a stopped trigger coming back, status write order) and the dependency security updates.
+  Verify: full release flow.
 
 ## Later / maybe
 

@@ -2,6 +2,7 @@
 
 | Version | Date (UTC) | Changes |
 | --- | --- | --- |
+| [v0.9.2](changelogs/v0.9.2.md) | 2026-12-28 | Fixes for History totals, recovered triggers and a stopped trigger coming back, security updates. |
 | [v0.9.1](changelogs/v0.9.1.md) | 2026-11-21 | `wick` in cmd and PowerShell on Windows. |
 | [v0.9.0](changelogs/v0.9.0.md) | 2026-11-21 | Awake while Claude Code or Codex works, `wick run`, Scoop. |
 | [v0.8.0](changelogs/v0.8.0.md) | 2026-11-10 | Linux arm64, 24-hour times, links that run once, keyboard and screen reader fixes. |
