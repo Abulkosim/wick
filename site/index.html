@@ -36,7 +36,7 @@
   --line: rgba(42,56,43,.09);
   --button: #354e3b;
   --button-ink: #f8fbf5;
-  --focus: #7d9a7e;
+  --focus: var(--accent-ink);
   --shadow: 0 30px 80px -30px #1c32284d, 0 1px 4px #22352a14;
 }
 @media (prefers-color-scheme: dark) {
@@ -87,8 +87,7 @@ h1 { font-size: clamp(34px, 5.2vw, 52px); line-height: 1.06; letter-spacing: -.0
 .btn-secondary:hover { background: color-mix(in srgb, var(--accent-soft) 80%, var(--accent)); }
 .btn:active { transform: translateY(1px); }
 .meta { font-size: 14px; color: var(--tertiary); margin: 0; }
-.meta a { color: var(--accent-ink); text-decoration: none; }
-.meta a:hover { text-decoration: underline; }
+.meta a { color: var(--accent-ink); text-underline-offset: 3px; }
 .shot { margin: 0; }
 .shot img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 50px #1c32282e); }
 .flame { color: #d9a85b; }
@@ -109,7 +108,8 @@ code { font: 14px/1 ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospac
 footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--tertiary); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-footer a { text-decoration: none; color: var(--secondary); }
+footer a { color: var(--secondary); text-underline-offset: 3px; }
+footer nav a { text-decoration: none; }
 footer a:hover { color: var(--ink); }
 @media (max-width: 900px) {
   .features { grid-template-columns: 1fr 1fr; }
@@ -160,7 +160,7 @@ footer a:hover { color: var(--ink); }
           Download for Linux
         </a>
       </div>
-      <p class="meta">Free and open source · MIT · macOS 12+, Windows 10/11 and Linux · <a href="https://github.com/Abulkosim/wick">GitHub</a></p>
+      <p class="meta">Free and open source · MIT · macOS 12+, Windows 10/11 x64 and Linux · <a href="https://github.com/Abulkosim/wick">GitHub</a></p>
     </div>
     <figure class="shot">
       <picture>
@@ -176,11 +176,11 @@ footer a:hover { color: var(--ink); }
       <ul class="features">
         <li>
           <h3>One click</h3>
-          <p>Until you stop it, 15 minutes, an hour, two hours, until a time, or any length. The menu bar candle burns down as time runs out.</p>
+          <p>Pick 15 minutes, an hour, two hours, a time to stop, a custom length up to 7 days, or until stopped. The menu bar candle burns down as time runs out.</p>
         </li>
         <li>
           <h3>While something runs</h3>
-          <p>Stay awake while Xcode, <code>claude</code>, <code>ffmpeg</code> or any command runs, while the network or CPU is busy, on power, with an external display, or on a schedule.</p>
+          <p>Stay awake while a command runs, while the network or CPU is busy, on power, or on a schedule. Also with an external display on Mac and Linux, or while a Mac app runs.</p>
         </li>
         <li>
           <h3>What else is awake</h3>
@@ -188,7 +188,7 @@ footer a:hover { color: var(--ink); }
         </li>
         <li>
           <h3>Careful by default</h3>
-          <p>Stops below 20% battery, warns when closing the lid will sleep the Mac, and never changes system settings.</p>
+          <p>Stops below 20% battery, warns when closing the lid will sleep the Mac, and never changes power settings.</p>
         </li>
       </ul>
     </div>
@@ -199,13 +199,13 @@ footer a:hover { color: var(--ink); }
       <div class="prose">
         <h2 id="how">How it works</h2>
         <p>Wick holds a standard power assertion on macOS, the same thing <code>caffeinate</code> does (<code>pmset -g assertions</code>), a power request on Windows, and desktop and systemd-logind inhibitors on Linux (<code>systemd-inhibit --list</code>).</p>
-        <p><strong>Nothing left behind.</strong> The system releases them when Wick quits or crashes. Wick asks for no permissions, and keeping awake needs no administrator password.</p>
+        <p><strong>Nothing left behind.</strong> The system releases them when Wick quits or crashes. Keeping awake needs no special permissions or administrator password.</p>
       </div>
       <div class="prose">
         <h2>Privacy</h2>
-        <p>No account, telemetry, analytics or crash reporting. Wick connects only to:</p>
+        <p>No account, telemetry, analytics or crash reporting. Wick connects only to GitHub Releases. Turn off daily checks in Settings → Updates.</p>
         <ul class="hosts">
-          <li><code>github.com</code> release checks, daily unless turned off</li>
+          <li><code>github.com</code> daily checks and updates you choose to install</li>
         </ul>
         <p>Details in <a href="https://github.com/Abulkosim/wick/blob/main/PRIVACY.md">PRIVACY.md</a> and <a href="https://github.com/Abulkosim/wick/blob/main/SECURITY.md">SECURITY.md</a>.</p>
       </div>
@@ -222,8 +222,8 @@ footer a:hover { color: var(--ink); }
       <div class="prose">
         <p><strong>macOS 12+.</strong> Open the universal <code>.dmg</code> and move Wick to Applications. If macOS blocks it, go to System Settings → Privacy &amp; Security → <strong>Open Anyway</strong>.</p>
         <p><strong>Homebrew.</strong> <code>brew install --cask abulkosim/tap/wick</code></p>
-        <p><strong>Windows 10/11.</strong> Run the <code>-setup.exe</code>. If SmartScreen warns, choose More info → <strong>Run anyway</strong>.</p>
-        <p><strong>Linux.</strong> Run the AppImage, or install the <code>.deb</code> or <code>.rpm</code>. The candle sits in the panel's tray; on plain GNOME, Wick opens as a window.</p>
+        <p><strong>Windows 10/11 x64.</strong> Run the file ending in <code>_x64-setup.exe</code>. If SmartScreen warns, choose More info → <strong>Run anyway</strong>.</p>
+        <p><strong>Linux x86_64 and arm64.</strong> Make the AppImage executable and run it, or install the <code>.deb</code> or <code>.rpm</code>. The candle sits in the panel's tray; on plain GNOME, Wick opens as a window.</p>
       </div>
     </div>
   </section>
