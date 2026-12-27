@@ -260,6 +260,32 @@ mod tests {
     }
 
     #[test]
+    fn recovered_conditions_can_be_saved_again() {
+        let (_directory, path) = temp();
+        fs::write(
+            &path,
+            r#"{"version":1,"settings":{},"triggers":[
+                {"id":"a","kind":"power","name":"Power","enabled":false},
+                {"id":"b","kind":"power","name":"Power","enabled":true},
+                {"id":"c","kind":"display","name":"Display","enabled":true}
+            ]}"#,
+        )
+        .unwrap();
+        let state = load(&path).unwrap();
+        save(&path, &state).unwrap();
+        assert_eq!(
+            state.recovered,
+            ["1 trigger could not be read and was removed."]
+        );
+        let saved = load(&path).unwrap();
+        assert_eq!(saved.triggers.len(), 2);
+        assert_eq!(saved.triggers[0].id, "a");
+        assert!(!saved.triggers[0].enabled);
+        assert_eq!(saved.triggers[1].id, "c");
+        assert!(saved.recovered.is_empty());
+    }
+
+    #[test]
     fn oversized_file_is_rejected() {
         let (_directory, path) = temp();
         fs::write(&path, vec![b' '; MAX_STORE_BYTES as usize + 1]).unwrap();

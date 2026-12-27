@@ -193,26 +193,27 @@ impl Trigger {
     }
 }
 
+fn validate_next(previous: &[Trigger], trigger: &Trigger) -> Result<(), String> {
+    trigger.validate()?;
+    if previous.iter().any(|other| other.id == trigger.id) {
+        return Err("Two triggers share an id.".into());
+    }
+    let condition = matches!(
+        trigger.kind,
+        TriggerKind::Power | TriggerKind::Display | TriggerKind::Network | TriggerKind::Cpu
+    );
+    if condition && previous.iter().any(|other| other.kind == trigger.kind) {
+        return Err("That condition is already in the list.".into());
+    }
+    Ok(())
+}
+
 pub fn validate_all(triggers: &[Trigger]) -> Result<(), String> {
     if triggers.len() > MAX_TRIGGERS {
         return Err(format!("Keep it to {MAX_TRIGGERS} triggers."));
     }
     for (index, trigger) in triggers.iter().enumerate() {
-        trigger.validate()?;
-        if triggers[..index].iter().any(|other| other.id == trigger.id) {
-            return Err("Two triggers share an id.".into());
-        }
-        let condition = matches!(
-            trigger.kind,
-            TriggerKind::Power | TriggerKind::Display | TriggerKind::Network | TriggerKind::Cpu
-        );
-        if condition
-            && triggers[..index]
-                .iter()
-                .any(|other| other.kind == trigger.kind)
-        {
-            return Err("That condition is already in the list.".into());
-        }
+        validate_next(&triggers[..index], trigger)?;
     }
     Ok(())
 }
@@ -232,9 +233,7 @@ pub fn recover(value: Option<Value>, notes: &mut Vec<String>) -> Vec<Trigger> {
     for item in items {
         match serde_json::from_value::<Trigger>(item) {
             Ok(trigger)
-                if trigger.validate().is_ok()
-                    && triggers.len() < MAX_TRIGGERS
-                    && !triggers.iter().any(|other| other.id == trigger.id) =>
+                if triggers.len() < MAX_TRIGGERS && validate_next(&triggers, &trigger).is_ok() =>
             {
                 triggers.push(trigger)
             }
