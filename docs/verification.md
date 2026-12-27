@@ -194,7 +194,7 @@ Checksums:
 
 ## v0.5.0 — 2026-10-27
 
-Tag `v0.5.0`, CI run [40483032343](https://github.com/Abulkosim/wick/actions/runs/40483032343): macOS universal, Windows x64 and the draft release passed; the browser job's first attempt stalled on Ubuntu's apt mirror (dpkg lock left behind) and passed on re-run. PR [#6](https://github.com/Abulkosim/wick/pull/6) checks passed before the merge; `main` run [](https://github.com/Abulkosim/wick/actions/runs/) passed before tagging.
+Tag `v0.5.0`, CI run [40483032343](https://github.com/Abulkosim/wick/actions/runs/40483032343): macOS universal, Windows x64 and the draft release passed; the browser job's first attempt stalled on Ubuntu's apt mirror (dpkg lock left behind) and passed on re-run. PR [#6](https://github.com/Abulkosim/wick/pull/6) checks passed before the merge; `main` run [40481906185](https://github.com/Abulkosim/wick/actions/runs/40481906185) passed before tagging.
 
 - Local suite (`scripts/check-all.sh`): all passed, now including the Raycast extension's tests and `ray build`.
 - Activity triggers: pure tests for rates, 32-bit wraps, resets, the 2-minute quiet period and validation. Live on this Mac: a 500 KB/s download made a 100 KB/s network trigger busy; spinning every core made a 30% CPU trigger busy (now a test). On the Windows runner, the `MIB_IF_ROW2` layout test and live `GetIfTable2`/`GetSystemTimes` reads passed.
