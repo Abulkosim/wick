@@ -404,14 +404,17 @@ impl Runtime {
             .map_err(|_| "Wick's state is unavailable.")?;
         let now = now_ms();
         let previous = inner.view.clone();
+        let previous_paused = inner.paused.clone();
         if let Err(error) = change(&mut inner, now) {
             inner.view = previous;
+            inner.paused = previous_paused;
             return Err(error);
         }
         let mut failed = None;
         if let Err(error) = inner.reconcile(now) {
             if !observed {
                 inner.view = previous;
+                inner.paused = previous_paused;
                 return Err(error);
             }
             failed = Some(error);
@@ -419,6 +422,7 @@ impl Runtime {
         if inner.view.settings != previous.settings || inner.view.triggers != previous.triggers {
             if let Err(error) = inner.persist() {
                 inner.view = previous;
+                inner.paused = previous_paused;
                 let _ = inner.reconcile(now);
                 return Err(error);
             }
@@ -949,6 +953,37 @@ mod tests {
         let (view, changed) = runtime.commit(|_, _| Ok(()), false).unwrap();
         assert!(!changed);
         assert_eq!(view.revision, before.revision);
+    }
+
+    #[test]
+    fn a_failed_trigger_removal_keeps_the_trigger_paused() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("settings.json");
+        std::fs::create_dir(&path).unwrap();
+        let runtime = Runtime::default();
+        let plugged = triggers::Context {
+            on_power: true,
+            ..triggers::Context::default()
+        };
+        {
+            let mut inner = runtime.inner.lock().unwrap();
+            inner.view.triggers = vec![trigger("p", TriggerKind::Power)];
+            inner.paused = vec!["p".into()];
+            inner.evaluate_triggers(&plugged, &Power::default());
+            inner.store_path = Some(path);
+        }
+        let result = runtime.commit(
+            |inner, _| {
+                inner.set_triggers(Vec::new());
+                Ok(())
+            },
+            false,
+        );
+        assert!(result.is_err());
+        let mut inner = runtime.inner.lock().unwrap();
+        inner.evaluate_triggers(&plugged, &Power::default());
+        assert_eq!(inner.view.held_by, None);
+        assert_eq!(inner.view.paused_by.as_deref(), Some("you unplug"));
     }
 
     #[test]

@@ -5,7 +5,7 @@ Manifests for package managers. All of them install the files from GitHub Releas
 | Channel | Files | Status |
 | --- | --- | --- |
 | Homebrew (macOS) | `homebrew/Casks/wick.rb` | Live: `abulkosim/tap/wick`, bumped by `homebrew.yml` |
-| Scoop (Windows) | `../bucket/wick.json` | Live once on `main`: the bucket is this repository |
+| Scoop (Windows) | `../bucket/wick.json` | Live: this repository is the bucket |
 | winget (Windows) | `winget/Abulkosim.Wick/<version>/` | Ready to submit 👤 |
 | AUR (Arch Linux) | `aur/PKGBUILD`, `aur/.SRCINFO` | Ready to submit 👤 |
 | Flathub (Linux) | `flatpak/` | Ready to submit, with limits below 👤 |
@@ -34,7 +34,7 @@ scoop bucket add wick https://github.com/Abulkosim/wick
 scoop install wick/wick
 ```
 
-Scoop unpacks the MSI (`PFiles\Wick\wick.exe`) without running it, so nothing is written to the registry and no Start menu entry is made beyond Scoop's own shortcut. For releases after v0.9.0, `bump.mjs` also adds `bin`, so Scoop's `wick` shim runs the console `wick-cli.exe` (`wick.exe` is GUI-subsystem, so cmd and PowerShell wouldn't wait for it). `checkver` and `autoupdate` follow GitHub's latest release, so `scoop update wick` works even before `bump.mjs` runs.
+Scoop unpacks the MSI (`PFiles\Wick\wick.exe`) without running it, so nothing is written to the registry and no Start menu entry is made beyond Scoop's own shortcut. For releases after v0.9.0, `bump.mjs` also adds `bin`, so Scoop's `wick` shim runs the console `wick-cli.exe` (`wick.exe` is GUI-subsystem, so cmd and PowerShell wouldn't wait for it). The `checkver` and `autoupdate` fields help maintainers update the manifest. Users get the new version with `scoop update wick` once the updated manifest reaches `main`.
 
 👤 Before the first announcement, on Windows: run the two commands above, open Wick from the Start menu, start and stop a session, and check Settings → Updates. Then `scoop uninstall wick`.
 
