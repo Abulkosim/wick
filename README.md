@@ -106,7 +106,7 @@ Wick checks daily for updates, verifies the signature and installs only when you
 | Closed lid without an external display | – | ✓ (optional admin script) | – | – |
 | Open source, free | ✓ | – | ✓ | ✓ |
 
-Wick has no closed-lid mode. It leaves your power settings alone and tells you when closing the lid will sleep the Mac.
+Wick has no closed-lid mode on purpose. Keeping a closed Mac awake without an external display needs root and a persistent `pmset` change, and a forgotten session overheats a Mac in a bag. Wick tells you when closing the lid will sleep the Mac instead.
 
 ## Shortcuts, Raycast and scripts
 
