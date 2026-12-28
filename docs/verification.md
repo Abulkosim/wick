@@ -2,6 +2,17 @@
 
 What was checked for each release, newest first.
 
+## v0.9.2 — 2026-12-28
+
+Four state fixes ([#84](https://github.com/Abulkosim/wick/pull/84)), dependency security updates ([#83](https://github.com/Abulkosim/wick/pull/83), [#88](https://github.com/Abulkosim/wick/pull/88)), docs and site corrections ([#82](https://github.com/Abulkosim/wick/pull/82)), release prep ([#89](https://github.com/Abulkosim/wick/pull/89)). Tag build: run [52172244261](https://github.com/Abulkosim/wick/actions/runs/52172244261), all six jobs passed.
+
+- Tag build: the macOS job installed the signed `Wick.app.tar.gz` through the updater (`updater_install`): signature failures and a wrong signed version were rejected, then 0.9.2 installed for x86_64 and arm64.
+- Draft: 20/20 checksums OK. Provenance verified for all 12 files, and the SBOM attestation for the DMG. `latest.json` is 0.9.2 with 13 platform entries, every URL on the v0.9.2 tag. `hdiutil verify` passed on the DMG.
+- Published 2026-12-28 08:49 UTC and marked latest. `releases/latest/download/latest.json` serves 0.9.2. The Homebrew workflow bumped the tap to 0.9.2; `node packaging/bump.mjs v0.9.2` updated the Scoop, winget, AUR and Flatpak files.
+- #84 and #82 passed every check on their own branches except the queued macOS build; that build ran on #89, which carried both unchanged. The `main` build of the release commit was cancelled to free a macOS runner for the tag build of the same commit.
+
+Not checked: the DMG was not installed on a real Mac, so there is no `pmset -g assertions` check for this release. No Windows or Linux machine check. The owner's in-app update is pending.
+
 ## v0.9.1 — 2026-11-21
 
 Windows console `wick` ([#64](https://github.com/Abulkosim/wick/pull/64)), dependency updates ([#50](https://github.com/Abulkosim/wick/pull/50), [#58](https://github.com/Abulkosim/wick/pull/58)–[#61](https://github.com/Abulkosim/wick/pull/61)), the macOS updater check in tag builds ([#63](https://github.com/Abulkosim/wick/pull/63)); each green before merging. Release PR [#65](https://github.com/Abulkosim/wick/pull/65) green. Tag `v0.9.1`, CI run [44941706999](https://github.com/Abulkosim/wick/actions/runs/44941706999): every job passed first time, and the draft was created.

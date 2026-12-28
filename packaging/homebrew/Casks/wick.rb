@@ -1,6 +1,6 @@
 cask "wick" do
-  version "0.9.1"
-  sha256 "75c8e97f362781fcf86ca95701a069947bb8bff5d910a308b9e6cdb841960531"
+  version "0.9.2"
+  sha256 "ab418440c5c6780590ba083d2b44b8827d575fd02eb77dd30bf95021578e7d80"
 
   url "https://github.com/Abulkosim/wick/releases/download/v#{version}/Wick_#{version}_universal.dmg"
   name "Wick"
