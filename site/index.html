@@ -6,8 +6,8 @@
 <title>Wick — keeps your computer awake</title>
 <meta name="description" content="Free, open-source menu bar and tray app that keeps your computer awake on macOS, Windows and Linux: on demand, for a set time, while an app or command runs, or while coding agents work. Shows what else keeps it awake.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f6f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b201d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://abulkosim.github.io/wick/">
 <meta property="og:type" content="website">
@@ -18,126 +18,632 @@
 <meta property="og:image" content="https://abulkosim.github.io/wick/og.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Wick: keeps your computer awake, with downloads for macOS, Windows and Linux beside the popover">
+<meta property="og:image:alt" content="Wick: keeps your computer awake, with downloads for macOS, Windows and Linux above the popover">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root {
+/* Token values are copied from src/design/tokens.css. Change them there first, then here. */
+:root,
+[data-theme=light] {
   color-scheme: light;
-  --page: #f5f6f1;
-  --shot: #fff;
-  --shot-blend: multiply;
-  --card: #fff;
-  --ink: #29322d;
-  --secondary: #4d5c51;
-  --tertiary: #59665c;
-  --accent: #6c886f;
-  --accent-ink: #526d55;
-  --accent-soft: #e5ece1;
-  --line: rgba(42,56,43,.09);
-  --button: #354e3b;
-  --button-ink: #f8fbf5;
-  --focus: #7d9a7e;
-  --shadow: 0 30px 80px -30px #1c32284d, 0 1px 4px #22352a14;
+
+  --surface: #f6f6f7;
+  --surface-translucent: rgba(246,246,247,.94);
+  --card: #ffffff;
+  --raised: #ffffff;
+  --hover: #ececef;
+  --pressed: #e3e3e7;
+  --track: #e4e4e8;
+  --line: rgba(18,19,23,.09);
+  --line-strong: rgba(18,19,23,.16);
+
+  --ink: #16171b;
+  --secondary: #54565e;
+  --tertiary: #63656d;
+
+  --accent: #2c8a5b;
+  --accent-ink: #1f7048;
+  --accent-soft: #e4f1e9;
+  --warning: #96560c;
+  --warning-fill: #c98a2b;
+  --warning-soft: #faf0df;
+  --danger: #b5382d;
+  --danger-fill: #d5493d;
+  --danger-soft: #fbeae8;
+  --flame: #d6962f;
+
+  --button: #1b1c20;
+  --button-hover: #2c2d33;
+  --button-ink: #ffffff;
+  --inverse: #1f2024;
+  --inverse-ink: #f3f3f5;
+  --focus: #2c8a5b;
+
+  --shadow-control: 0 1px 1px rgba(18,19,23,.05);
+  --stage: #e6e6ea;
+
+  --capture-shadow: 0 24px 40px rgba(18,19,23,.16);
 }
+
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #1b201d;
-    --shot: #1e1e1e;
-    --shot-blend: lighten;
-    --card: #242a26;
-    --ink: #e6ece5;
-    --secondary: #b9c3bb;
-    --tertiary: #a6b3a9;
-    --accent: #b8d1ba;
-    --accent-ink: #b8d1ba;
-    --accent-soft: #303e32;
-    --line: rgba(219,236,221,.08);
-    --button: #b9d2ba;
-    --button-ink: #243629;
-    --focus: #b8d1ba;
-    --shadow: 0 30px 80px -30px #000a, 0 1px 4px #0004;
+
+    --surface: #101113;
+    --surface-translucent: rgba(16,17,19,.94);
+    --card: #17181b;
+    --raised: #1d1e22;
+    --hover: #222328;
+    --pressed: #2a2b31;
+    --track: #2a2b31;
+    --line: rgba(255,255,255,.08);
+    --line-strong: rgba(255,255,255,.15);
+
+    --ink: #ededf0;
+    --secondary: #a5a7af;
+    --tertiary: #8d9099;
+
+    --accent: #5ec48b;
+    --accent-ink: #79d4a0;
+    --accent-soft: #15281e;
+    --warning: #e3b263;
+    --warning-fill: #d9a24a;
+    --warning-soft: #2a2215;
+    --danger: #f08b81;
+    --danger-fill: #e0675b;
+    --danger-soft: #2e1a18;
+    --flame: #edb95a;
+
+    --button: #ededf0;
+    --button-hover: #ffffff;
+    --button-ink: #131417;
+    --inverse: #ededf0;
+    --inverse-ink: #17181b;
+    --focus: #5ec48b;
+
+    --shadow-control: 0 1px 1px rgba(0,0,0,.25);
+    --stage: #060607;
+
+    --capture-shadow: 0 28px 48px rgba(0,0,0,.6);
   }
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+
+[data-theme=dark] {
+  color-scheme: dark;
+
+  --surface: #101113;
+  --card: #17181b;
+  --hover: #222328;
+  --line: rgba(255,255,255,.08);
+  --line-strong: rgba(255,255,255,.15);
+
+  --ink: #ededf0;
+  --secondary: #a5a7af;
+  --tertiary: #8d9099;
+
+  --focus: #5ec48b;
+  --stage: #060607;
+
+  --capture-shadow: 0 28px 48px rgba(0,0,0,.6);
+}
+
+:root {
+  --font-sans: "Inter Variable",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Adwaita Sans",Cantarell,Ubuntu,"Noto Sans",sans-serif;
+  --font-mono: ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Mono","Segoe UI Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+
+  --weight-regular: 400;
+  --weight-medium: 510;
+  --weight-semibold: 590;
+
+  --tracking-tight: -.018em;
+  --tracking-normal: -.006em;
+  --tracking-wide: .01em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  --control: 28px;
+  --control-sm: 24px;
+  --control-lg: 32px;
+  --row: 36px;
+
+  --ease: cubic-bezier(.25,.1,.25,1);
+  --fast: .12s;
+
+  --page: 1040px;
+  --page-gutter: 24px;
+  --block: 56px;
+  --aside: 240px;
+  --term: 168px;
+}
+
+:root {
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
-  background: var(--page);
+  background: var(--surface);
   color: var(--ink);
-  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", sans-serif;
-  font-synthesis: none;
-  -webkit-font-smoothing: antialiased;
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: 1.45;
+  letter-spacing: var(--tracking-normal);
 }
-a { color: inherit; }
-a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-header.top { padding: 22px 0; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 19px; letter-spacing: -.01em; text-decoration: none; }
-.brand svg { color: var(--accent); }
-.hero { display: grid; grid-template-columns: 1fr minmax(0, 400px); gap: 56px; align-items: center; padding-top: 48px; padding-bottom: 72px; }
-h1 { font-size: clamp(34px, 5.2vw, 52px); line-height: 1.06; letter-spacing: -.035em; font-weight: 700; margin: 0 0 18px; text-wrap: balance; }
-.lede { font-size: 18px; color: var(--secondary); margin: 0 0 30px; max-width: 30em; text-wrap: pretty; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .18s ease, transform .18s ease; }
-.btn svg { flex: none; }
-.btn-primary { background: var(--button); color: var(--button-ink); }
-.btn-primary:hover { background: color-mix(in srgb, var(--button) 88%, var(--ink)); }
-.btn-secondary { background: var(--accent-soft); color: var(--ink); }
-.btn-secondary:hover { background: color-mix(in srgb, var(--accent-soft) 80%, var(--accent)); }
-.btn:active { transform: translateY(1px); }
-.meta { font-size: 14px; color: var(--tertiary); margin: 0; }
-.meta a { color: var(--accent-ink); text-decoration: none; }
-.meta a:hover { text-decoration: underline; }
-.shot { margin: 0; }
-.shot img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 50px #1c32282e); }
-.flame { color: #d9a85b; }
-@media (prefers-color-scheme: dark) { .shot img { filter: none; } }
-section { padding: 56px 0; border-top: 1px solid var(--line); }
-h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 22px; }
-.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; list-style: none; padding: 0; margin: 0; }
-.features h3 { font-size: 16px; font-weight: 650; letter-spacing: -.01em; margin: 0 0 6px; }
-.features p { font-size: 15px; color: var(--secondary); margin: 0; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-.prose p { margin: 0 0 14px; color: var(--secondary); max-width: 34em; }
-.prose p:last-child { margin-bottom: 0; }
-.prose strong { color: var(--ink); font-weight: 600; }
-.prose a { color: var(--accent-ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-code { font: 14px/1 ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; background: var(--accent-soft); color: var(--ink); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
-.hosts { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; }
-.hosts li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; color: var(--secondary); font-size: 15px; }
-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--tertiary); }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-footer a { text-decoration: none; color: var(--secondary); }
-footer a:hover { color: var(--ink); }
-@media (max-width: 900px) {
-  .features { grid-template-columns: 1fr 1fr; }
+h1,h2,h3,p,ul,figure {
+  margin: 0;
+  padding: 0;
 }
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 24px; padding-bottom: 56px; }
-  .shot { max-width: 340px; margin: 0 auto; width: 100%; }
-  .cols { grid-template-columns: 1fr; gap: 40px; }
-  section { padding: 44px 0; }
+ul {
+  list-style: none;
 }
-@media (max-width: 480px) {
-  .wrap { padding: 0 16px; }
-  .features { grid-template-columns: 1fr; gap: 24px; }
-  .actions .btn { flex: 1 1 100%; justify-content: center; }
-  .lede { font-size: 17px; }
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+::selection {
+  background: color-mix(in srgb,var(--accent) 28%,transparent);
+}
+code {
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--hover);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: .92em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+strong {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+.wrap {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  color: var(--ink);
+  transition: text-decoration-color var(--fast);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Controls */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--control);
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line-strong),var(--shadow-control);
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--fast),box-shadow var(--fast),color var(--fast);
+}
+.button:hover {
+  background: var(--hover);
+}
+.button:active {
+  background: var(--pressed);
+}
+.button:focus-visible,
+.text-button:focus-visible {
+  border-radius: var(--radius-sm);
+}
+.button-primary {
+  background: var(--button);
+  box-shadow: var(--shadow-control);
+  color: var(--button-ink);
+}
+.button-primary:hover,
+.button-primary:active {
+  background: var(--button-hover);
+}
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: var(--control);
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  color: var(--secondary);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition: background-color var(--fast),color var(--fast);
+}
+.text-button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.group {
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line),var(--shadow-control);
+}
+.group > * + * {
+  border-top: 1px solid var(--line);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--row);
+  padding: 9px 10px 9px 14px;
+}
+.row-copy {
+  flex: 1;
+  min-width: 0;
+}
+.row-title {
+  font-weight: var(--weight-medium);
+}
+.row-hint {
+  color: var(--tertiary);
+  font-size: var(--text-sm);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-translucent);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control);
+  margin-right: auto;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+.candle .body {
+  fill: var(--ink);
+}
+.candle .flame {
+  fill: var(--flame);
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,420px);
+  align-items: center;
+  gap: 40px 64px;
+  padding-top: 72px;
+  padding-bottom: var(--block);
+}
+h1 {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+.lede {
+  max-width: 30em;
+  margin-top: var(--space-3);
+  color: var(--secondary);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.meta {
+  margin-top: var(--space-5);
+  color: var(--tertiary);
+  font-size: var(--text-sm);
+}
+.install .row {
+  min-height: 52px;
+}
+.command {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.command .row-copy {
+  flex: 0 0 auto;
+  margin-right: auto;
+}
+.command code {
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+/* Screenshots */
+.stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.stage-half {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding: 20px 24px 56px;
+  background: var(--stage);
+  color: var(--secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.stage-label {
+  align-self: flex-start;
+}
+.stage img {
+  display: block;
+  width: 372px;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(var(--capture-shadow));
+}
+
+/* Blocks */
+main {
+  padding-bottom: var(--block);
+}
+.shots {
+  padding-bottom: var(--block);
+}
+.block {
+  border-top: 1px solid var(--line);
+}
+.block .wrap {
+  display: grid;
+  grid-template-columns: var(--aside) minmax(0,1fr);
+  gap: 24px 56px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.block:last-child .wrap {
+  padding-bottom: 0;
+}
+h2 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+.block-note {
+  margin-top: 6px;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+.block-note + .block-note {
+  margin-top: var(--space-3);
+}
+.facts > li {
+  display: grid;
+  grid-template-columns: var(--term) minmax(0,1fr);
+  gap: 2px 24px;
+  padding: 12px 0;
+}
+.facts > li + li {
+  border-top: 1px solid var(--line);
+}
+.facts > li:first-child {
+  padding-top: 1px;
+}
+.facts > li:last-child {
+  padding-bottom: 0;
+}
+h3 {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+}
+.facts p {
+  grid-column: 2;
+  max-width: 38em;
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+.facts p + p {
+  margin-top: 6px;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--tertiary);
+  font-size: var(--text-sm);
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 20px;
+  padding-bottom: 32px;
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.site-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-sm);
+  color: var(--secondary);
+  transition: color var(--fast);
+}
+.site-footer nav a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 920px) {
+  :root {
+    --aside: 200px;
+    --term: 132px;
+  }
+  .hero {
+    grid-template-columns: minmax(0,1fr) minmax(0,360px);
+    gap: 40px;
+    padding-top: var(--block);
+  }
+  .block .wrap {
+    column-gap: 40px;
+  }
+  .stage-half {
+    padding: 16px 16px 40px;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --page-gutter: 16px;
+    --block: 40px;
+  }
+  .hero {
+    grid-template-columns: minmax(0,1fr);
+    gap: 28px;
+  }
+  .stage {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .stage-half {
+    padding: 28px 12px 44px;
+  }
+  .stage-label {
+    display: none;
+  }
+  .stage-half[data-theme=dark] {
+    display: none;
+  }
+  .block .wrap {
+    grid-template-columns: minmax(0,1fr);
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .facts > li {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .facts p {
+    grid-column: 1;
+  }
+  .facts > li:first-child {
+    padding-top: 0;
+  }
+}
+@media (max-width: 720px) and (prefers-color-scheme: dark) {
+  .stage-half[data-theme=light] {
+    display: none;
+  }
+  .stage-half[data-theme=dark] {
+    display: flex;
+  }
+}
+@media (max-width: 360px) {
+  code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (pointer: coarse) {
+  .button,
+  .text-button {
+    min-height: var(--control-lg);
+    padding: 0 12px;
+  }
+}
+@media (forced-colors: active) {
+  .button,
+  .group,
+  .stage {
+    border: 1px solid CanvasText;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn { transition: none; }
+  *,*::before,*::after {
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 <body>
-<header class="top">
+<header class="site-header">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Wick home">
-      <svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><rect x="6.5" y="12" width="11" height="13" rx="2.4" fill="currentColor"/><path class="flame" d="M12 1c2 2.9 3.7 4.9 3.7 7.2a3.7 3.7 0 0 1-7.4 0C8.3 5.9 10 3.9 12 1z" fill="currentColor"/></svg>
+      <svg class="candle" width="16" height="18" viewBox="0 0 24 26" aria-hidden="true"><rect class="body" x="6.5" y="12" width="11" height="13" rx="2.4"/><path class="flame" d="M12 1c2 2.9 3.7 4.9 3.7 7.2a3.7 3.7 0 0 1-7.4 0C8.3 5.9 10 3.9 12 1z"/></svg>
       Wick
     </a>
+    <a class="text-button" href="https://github.com/Abulkosim/wick">GitHub</a>
+    <a class="button button-primary" href="https://github.com/Abulkosim/wick/releases/latest">Download</a>
   </div>
 </header>
 
@@ -145,98 +651,166 @@ footer a:hover { color: var(--ink); }
   <div class="wrap hero">
     <div>
       <h1>Keeps your computer awake</h1>
-      <p class="lede">On demand, for a set time, while an app or command runs, or while Claude Code or Codex works. It lets the computer sleep when they wait for you. For macOS, Windows and Linux.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/Abulkosim/wick/releases/latest">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
-          Download for macOS
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/Abulkosim/wick/releases/latest">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
-          Download for Windows
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/Abulkosim/wick/blob/main/docs/install.md#linux">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
-          Download for Linux
-        </a>
-      </div>
-      <p class="meta">Free and open source · MIT · macOS 12+, Windows 10/11 and Linux · <a href="https://github.com/Abulkosim/wick">GitHub</a></p>
+      <p class="lede">On demand, for a set time, while an app or command runs, or while Claude Code or Codex works.</p>
+      <p class="meta">Free and open source · MIT · macOS 12+, Windows 10/11 (x64) and Linux</p>
     </div>
-    <figure class="shot">
-      <picture>
-        <source srcset="popover-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="popover-light.png" width="372" height="592" alt="Wick popover: awake while the network is busy, with network and CPU triggers and 3 hours 12 minutes awake today">
-      </picture>
+    <ul class="group install" aria-label="Downloads">
+      <li class="row">
+        <div class="row-copy">
+          <div class="row-title">macOS</div>
+          <div class="row-hint">12 or later · universal .dmg</div>
+        </div>
+        <a class="button" href="https://github.com/Abulkosim/wick/releases/latest">Download<span class="sr-only"> for macOS</span></a>
+      </li>
+      <li class="row">
+        <div class="row-copy">
+          <div class="row-title">Windows</div>
+          <div class="row-hint">10 and 11, x64 · setup .exe</div>
+        </div>
+        <a class="button" href="https://github.com/Abulkosim/wick/releases/latest">Download<span class="sr-only"> for Windows</span></a>
+      </li>
+      <li class="row">
+        <div class="row-copy">
+          <div class="row-title">Linux</div>
+          <div class="row-hint">x86_64 and arm64 · AppImage, .deb, .rpm</div>
+        </div>
+        <a class="button" href="https://github.com/Abulkosim/wick/blob/main/docs/install.md#linux">Download<span class="sr-only"> for Linux</span></a>
+      </li>
+      <li class="row command">
+        <div class="row-copy">
+          <div class="row-title">Homebrew</div>
+        </div>
+        <code>brew install --cask abulkosim/tap/wick</code>
+      </li>
+    </ul>
+  </div>
+
+  <div class="wrap shots">
+    <figure class="stage">
+      <div class="stage-half" data-theme="light">
+        <span class="stage-label" aria-hidden="true">Light</span>
+        <img src="popover-light.png" width="372" height="506" alt="Wick popover: awake while the network is busy, with network and CPU triggers and 3 hours 12 minutes awake today">
+      </div>
+      <div class="stage-half" data-theme="dark">
+        <span class="stage-label" aria-hidden="true">Dark</span>
+        <img src="popover-dark.png" width="372" height="506" alt="Wick popover in dark mode: awake while the network is busy, with network and CPU triggers and 3 hours 12 minutes awake today">
+      </div>
     </figure>
   </div>
 
-  <section aria-labelledby="what">
+  <section class="block" aria-labelledby="what">
     <div class="wrap">
       <h2 id="what">What it does</h2>
-      <ul class="features">
+      <ul class="facts">
         <li>
-          <h3>One click</h3>
-          <p>Until you stop it, 15 minutes, an hour, two hours, until a time, or any length. The menu bar candle burns down as time runs out.</p>
+          <h3>Timed sessions</h3>
+          <p>Pick 15 minutes, an hour, two hours, a time to stop, a custom length up to 7 days, or until stopped. The menu bar candle burns down as time runs out.</p>
         </li>
         <li>
-          <h3>While something runs</h3>
-          <p>Stay awake while Xcode, <code>claude</code>, <code>ffmpeg</code> or any command runs, while the network or CPU is busy, on power, with an external display, or on a schedule.</p>
+          <h3>Triggers</h3>
+          <p>Stay awake while a command runs, while the network or CPU is busy, on power, or on a schedule. Also with an external display on Mac and Linux, or while a Mac app runs.</p>
         </li>
         <li>
-          <h3>What else is awake</h3>
+          <h3>Coding agents</h3>
+          <p>Stay awake while Claude Code or Codex works. Wick lets the computer sleep when they wait for you.</p>
+        </li>
+        <li>
+          <h3>Other apps</h3>
           <p>See which apps hold your computer awake and why: a call, audio playing, or a <code>caffeinate</code> started by a tool. On macOS and Linux.</p>
         </li>
         <li>
-          <h3>Careful by default</h3>
-          <p>Stops below 20% battery, warns when closing the lid will sleep the Mac, and never changes system settings.</p>
+          <h3>Battery and lid</h3>
+          <p>Stops below 20% battery, warns when closing the lid will sleep the Mac, and never changes power settings.</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <section aria-labelledby="how">
-    <div class="wrap cols">
-      <div class="prose">
+  <section class="block" aria-labelledby="how">
+    <div class="wrap">
+      <div>
         <h2 id="how">How it works</h2>
-        <p>Wick holds a standard power assertion on macOS, the same thing <code>caffeinate</code> does (<code>pmset -g assertions</code>), a power request on Windows, and desktop and systemd-logind inhibitors on Linux (<code>systemd-inhibit --list</code>).</p>
-        <p><strong>Nothing left behind.</strong> The system releases them when Wick quits or crashes. Wick asks for no permissions, and keeping awake needs no administrator password.</p>
+        <p class="block-note">What Wick holds to keep the computer awake.</p>
       </div>
-      <div class="prose">
-        <h2>Privacy</h2>
-        <p>No account, telemetry, analytics or crash reporting. Wick connects only to:</p>
-        <ul class="hosts">
-          <li><code>github.com</code> release checks, daily unless turned off</li>
-        </ul>
-        <p>Details in <a href="https://github.com/Abulkosim/wick/blob/main/PRIVACY.md">PRIVACY.md</a> and <a href="https://github.com/Abulkosim/wick/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-      </div>
+      <ul class="facts">
+        <li>
+          <h3>macOS</h3>
+          <p>A standard power assertion, the same thing <code>caffeinate</code> does. List it with <code>pmset -g assertions</code>.</p>
+        </li>
+        <li>
+          <h3>Windows</h3>
+          <p>A power request.</p>
+        </li>
+        <li>
+          <h3>Linux</h3>
+          <p>Desktop and systemd-logind inhibitors. List them with <code>systemd-inhibit --list</code>.</p>
+        </li>
+        <li>
+          <h3>Nothing left behind</h3>
+          <p>The system releases them when Wick quits or crashes. Keeping awake needs no special permissions or administrator password.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <section aria-labelledby="install">
-    <div class="wrap cols">
-      <div class="prose">
+  <section class="block" aria-labelledby="install">
+    <div class="wrap">
+      <div>
         <h2 id="install">Install</h2>
-        <p>Builds don't carry an Apple or Microsoft publisher signature yet, so the system warns on first launch. Updates are signed and verified in the app.</p>
-        <p><a href="https://github.com/Abulkosim/wick/blob/main/docs/install.md">Full install notes</a></p>
+        <p class="block-note">Builds don't carry an Apple or Microsoft publisher signature yet, so the system warns on first launch. Updates are signed and verified in the app.</p>
+        <p class="block-note"><a class="link" href="https://github.com/Abulkosim/wick/blob/main/docs/install.md">Full install notes</a></p>
       </div>
-      <div class="prose">
-        <p><strong>macOS 12+.</strong> Open the universal <code>.dmg</code> and move Wick to Applications. If macOS blocks it, go to System Settings → Privacy &amp; Security → <strong>Open Anyway</strong>.</p>
-        <p><strong>Homebrew.</strong> <code>brew install --cask abulkosim/tap/wick</code></p>
-        <p><strong>Windows 10/11.</strong> Run the <code>-setup.exe</code>. If SmartScreen warns, choose More info → <strong>Run anyway</strong>.</p>
-        <p><strong>Linux.</strong> Run the AppImage, or install the <code>.deb</code> or <code>.rpm</code>. The candle sits in the panel's tray; on plain GNOME, Wick opens as a window.</p>
+      <ul class="facts">
+        <li>
+          <h3>macOS 12+</h3>
+          <p>Open the universal <code>.dmg</code> and move Wick to Applications. If macOS blocks it, go to System Settings → Privacy &amp; Security → <strong>Open Anyway</strong>.</p>
+        </li>
+        <li>
+          <h3>Windows 10/11, x64</h3>
+          <p>Run the file ending in <code>_x64-setup.exe</code>. If SmartScreen warns, choose More info → <strong>Run anyway</strong>.</p>
+        </li>
+        <li>
+          <h3>Linux x86_64 and arm64</h3>
+          <p>Make the AppImage executable and run it, or install the <code>.deb</code> or <code>.rpm</code>. The candle sits in the panel's tray; on plain GNOME, Wick opens as a window.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="privacy">
+    <div class="wrap">
+      <div>
+        <h2 id="privacy">Privacy</h2>
+        <p class="block-note">Details in <a class="link" href="https://github.com/Abulkosim/wick/blob/main/PRIVACY.md">PRIVACY.md</a> and <a class="link" href="https://github.com/Abulkosim/wick/blob/main/SECURITY.md">SECURITY.md</a>.</p>
       </div>
+      <ul class="facts">
+        <li>
+          <h3>Data</h3>
+          <p>No account, telemetry, analytics or crash reporting.</p>
+        </li>
+        <li>
+          <h3>Network</h3>
+          <p>Wick connects only to GitHub Releases.</p>
+          <p><code>github.com</code> daily checks and updates you choose to install</p>
+        </li>
+        <li>
+          <h3>Updates</h3>
+          <p>Turn off daily checks in Settings → Updates.</p>
+        </li>
+      </ul>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <span>Wick is free and open source, by the maker of <a href="https://abulkosim.github.io/margin/">Margin</a>.</span>
+    <span>Wick is free and open source, by the maker of <a class="link" href="https://abulkosim.github.io/margin/">Margin</a>.</span>
     <nav aria-label="Project links">
       <a href="https://github.com/Abulkosim/wick">GitHub</a>
       <a href="https://github.com/Abulkosim/wick/blob/main/CHANGELOG.md">Changelog</a>
       <a href="https://github.com/Abulkosim/wick/blob/main/PRIVACY.md">Privacy</a>
       <a href="https://github.com/Abulkosim/wick/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/Abulkosim/wick/blob/main/LICENSE">License</a>
       <a href="https://github.com/Abulkosim/wick/discussions">Discussions</a>
     </nav>
   </div>

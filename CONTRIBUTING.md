@@ -31,9 +31,11 @@ To work on the interface without the app, use the browser preview:
 pnpm dev
 ```
 
-Open the printed URL with `?demo=1`. Add `&theme=light` or `&theme=dark`, `&page=settings`, `&platform=windows` or `&platform=linux` (with `&wayland=1` or `&framed=1` for the Linux variants), and `&state=` one of the scenarios in [`src/lib/demo.ts`](src/lib/demo.ts): `off`, `timed`, `until`, `indefinite`, `display`, `battery`, `low-power`, `desktop`, `clamshell`, `locked`, `held`, `paused`, `triggers`, `conditions`, `schedule`, `activity`, `others`, `others-off`, `history`, `error`, `toast`, `recovery`, `recovered`, and the update phases `update-checking`, `update-available`, `update-downloading`, `update-installing`, `update-current`.
+Open the printed URL with `?demo=1`. Add `&theme=light` or `&theme=dark`, `&page=settings`, `&platform=windows` or `&platform=linux` (with `&wayland=1` or `&framed=1` for the Linux variants), and `&state=` one of the scenarios in [`src/lib/demo.ts`](src/lib/demo.ts): `off`, `timed`, `until`, `indefinite`, `display`, `battery`, `low-power`, `desktop`, `clamshell`, `locked`, `held`, `paused`, `triggers`, `conditions`, `schedule`, `activity`, `others`, `others-off`, `history`, `error`, `toast`, `recovery`, `recovered`, the agent states `agents-working`, `agents-many`, `agents-lots`, `agents-waiting`, `agents-paused`, `agents-off`, `agents-connected`, `agents-stale`, `agents-missing`, `agents-hooks-off`, `agents-error`, and the update phases `update-checking`, `update-available`, `update-downloading`, `update-installing`, `update-current`.
 
 `scripts/native-preview.mjs` renders the desktop popover at the height the app asks macOS for, over a light, dark or transparent backdrop, which is closer to the real window than the preview stage.
+
+`pnpm screenshots` (`scripts/screenshots.mjs`) retakes the README and site screenshots and the social image from the preview. `pnpm demo:video` records the demo clip and needs ffmpeg.
 
 The running app also takes `wick start [minutes]` and `wick stop` from the command line, which is handy for checking `pmset -g assertions` (or `systemd-inhibit --list` on Linux). On Linux without a desktop, `xvfb-run -a dbus-run-session -- bash scripts/linux-smoke.sh path/to/wick` runs the same checks CI does.
 
@@ -53,7 +55,7 @@ docker exec -w /tmp wick-linux xvfb-run -a dbus-run-session -- bash /src/scripts
 
 ## Test
 
-`scripts/check-all.sh` is the list: it runs every check CI runs and stops at the first failure.
+Install the Raycast dependencies once with `(cd raycast && npm ci --no-audit --no-fund)`. Then run `scripts/check-all.sh` for the local checks. It stops at the first failure.
 
 ```sh
 pnpm build        # type check and frontend assets; native checks need these
@@ -66,7 +68,7 @@ cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --all-features -
 cargo test --manifest-path src-tauri/Cargo.toml --locked
 ```
 
-CI runs the same commands ([`ci.yml`](.github/workflows/ci.yml)). Some Rust tests create real assertions and processes on macOS and check them through IOKit; they clean up after themselves.
+CI also builds installers and runs platform smoke tests ([`ci.yml`](.github/workflows/ci.yml)). Some Rust tests create real assertions and processes on macOS and check them through IOKit; they clean up after themselves.
 
 ## Layout
 
@@ -98,7 +100,8 @@ src-tauri/src/
     linux/               D-Bus (portal, logind, ScreenSaver), /sys and /proc readers
 src/
   App.vue, components/   popover and settings
-  design/, styles.css    tokens and controls
+  design/                shared design system (docs/design.md)
+  styles/                app styles, one file per view
   lib/                   bridge, models, formatting, demo states
 tests/unit/, tests/e2e/
 ```

@@ -50,8 +50,9 @@ pub fn write(directory: &Path, state: &AppState, resume: bool) {
     let Ok(mut last) = LAST.lock() else {
         return;
     };
-    if let Some((path, revision, previous)) = last.as_ref() {
+    if let Some((path, revision, previous)) = last.as_mut() {
         if path == directory && (state.revision < *revision || *previous == value) {
+            *revision = (*revision).max(state.revision);
             return;
         }
     }
@@ -159,6 +160,8 @@ mod tests {
     use super::*;
     use crate::core::session::Session;
 
+    static WRITES: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
     #[test]
     fn the_status_directory_follows_the_bundle_identifier() {
         let config: Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
@@ -167,6 +170,7 @@ mod tests {
 
     #[test]
     fn status_reports_the_live_app_and_a_stale_file_as_stopped() {
+        let _guard = WRITES.lock().unwrap();
         let directory = tempfile::tempdir().unwrap();
         assert_eq!(read(directory.path())["running"], false);
         let state = AppState {
@@ -192,7 +196,27 @@ mod tests {
     }
 
     #[test]
+    fn an_unchanged_status_still_supersedes_older_writes() {
+        let _guard = WRITES.lock().unwrap();
+        let directory = tempfile::tempdir().unwrap();
+        let mut stopped = AppState::default();
+        write(directory.path(), &stopped, false);
+        let running = AppState {
+            revision: 1,
+            session: Session::Indefinite { started_at: 1 },
+            ..AppState::default()
+        };
+        stopped.revision = 2;
+        write(directory.path(), &stopped, false);
+        write(directory.path(), &running, false);
+        let status = read(directory.path());
+        assert_eq!(status["running"], true);
+        assert_eq!(status["awake"], false);
+    }
+
+    #[test]
     fn resumes_only_a_live_session_from_this_boot() {
+        let _guard = WRITES.lock().unwrap();
         let directory = tempfile::tempdir().unwrap();
         assert_eq!(resumable(directory.path(), 0), None);
         let running = AppState {

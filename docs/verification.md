@@ -2,6 +2,48 @@
 
 What was checked for each release, newest first.
 
+## v0.10.0 — 2027-01-01
+
+The interface rebuilt on the design system shared with Margin, with new screenshots, docs and the version set to 0.10.0. Prepared on x86_64 Linux. Nothing here ran on a real Mac.
+
+- Locally (x86_64 Linux, Node 22): type check clean; unit tests 56/56; release-script tests 21/21; packaging tests 9/9; e2e 244/244 in Chromium. `node scripts/check-release.mjs v0.10.0` passed.
+- Rust: only the version changed. `cargo fmt --check` clean; `cargo metadata --locked` resolved 543 packages with `wick 0.10.0`, so `Cargo.lock` matches the manifest.
+- Screenshots: `pnpm screenshots` retook `popover-*`, `others-*` and `settings-*` in light and dark (744 px wide at 2x, transparent stage), the site's copies, `site/og.png` and `social-preview.png`; a second run gave the same bytes. `pnpm demo:video` re-recorded `demo.mp4` and `demo.gif` (19.6 s) with this machine's ffmpeg and libx264. Each image and frames of the clip were looked at.
+- Keys and states named in the changelog were checked in the preview and are covered by e2e: the fixed status and time-left line, arrow keys in the duration grid, S, + and 1/2/3/0, Until and Custom with Cancel, no flame while paused by lock, key caps and a refused shortcut in Settings, the version in Updates, and "Not saving".
+
+Not run here: Clippy and the Rust tests (no WebKitGTK development files on this machine), and e2e in WebKit (not installed). CI covers both.
+
+CI on `main` at `44d3703` passed: [Verify and build](https://github.com/Abulkosim/wick/actions/runs/53154158280) (frontend with Chromium and WebKit; macOS, Windows, Linux x64 and arm64 with Clippy, Rust tests, builds and smoke tests) and [Security](https://github.com/Abulkosim/wick/actions/runs/53154158303), after `zbus` 5.19.3 and `zvariant` 5.15.3 cleared RUSTSEC-2026-0740, -0741 and -0752. The macOS job's first attempt was cancelled after 15 minutes without a runner or a log; its one rerun passed.
+
+The [tag build](https://github.com/Abulkosim/wick/actions/runs/53173446541) for `v0.10.0` passed and created the draft. Its browser job ran 487 tests in Chromium and WebKit with 1 skipped and 0 failures. The updater install tests ran on the artifacts the build had just signed: `tests/updater_install.rs` on `Wick.app.tar.gz` on macOS, and `tests/updater_install_linux.rs` on each AppImage on Linux x64 and arm64 (1 passed each).
+
+Draft checked 2027-01-01 from Linux:
+
+- Twenty-two files: the DMG, `Wick.app.tar.gz`, the NSIS EXE, the MSI, AppImage, `.deb` and `.rpm` for x64 and arm64, nine `.sig` files, `latest.json`, `SHA256SUMS.txt` and `wick-0.10.0.sbom.spdx.json`.
+- `sha256sum -c SHA256SUMS.txt` passed for all twenty listed files. `Wick_0.10.0_universal.dmg` is `7f14545b9ac6602a2a5771731a1fb905c4b3e770b3e129306bf43f51ec574739`; `Wick.app.tar.gz` is `0c427a620de476213006dcfdcbb5f07f029976285f258777c209f9365eaefe12`.
+- `scripts/updater-signature.mjs` verified all nine signatures against the public key in `tauri.conf.json` and version 0.10.0, and rejected the archive with one bit changed and with version 9.9.9.
+- `latest.json` names 0.10.0, lists thirteen platform entries, carries this changelog as its notes, and every URL points at the `v0.10.0` release.
+- GitHub lists a build provenance attestation and an SPDX attestation for the DMG, the archive and both AppImages. `gh attestation verify` could not run: the machine's network does not reach the Sigstore trust root.
+
+Published 2027-01-01 19:08 UTC by the owner from the GitHub release page, marked latest. `node packaging/bump.mjs v0.10.0` moved the cask, Scoop, winget, AUR and Flatpak files to 0.10.0.
+
+Still not run:
+
+- Native checks: the popover on macOS (vibrancy, the arrow, the tray candle, `pmset -g assertions` from the installed DMG), on Windows and on Linux. The redesign was only seen in a browser; the CI smoke tests cover start, the assertion, status and stop on each platform.
+- 👤 Retake `docs/images/linux-xfce.png` on Xfce; it still shows the old look. Upload the new `docs/images/social-preview.png` in the repository settings.
+- 👤 Update the installed app in-app.
+
+## v0.9.2 — 2026-12-28
+
+Four state fixes ([#84](https://github.com/Abulkosim/wick/pull/84)), dependency security updates ([#83](https://github.com/Abulkosim/wick/pull/83), [#88](https://github.com/Abulkosim/wick/pull/88)), docs and site corrections ([#82](https://github.com/Abulkosim/wick/pull/82)), release prep ([#89](https://github.com/Abulkosim/wick/pull/89)). Tag build: run [52172244261](https://github.com/Abulkosim/wick/actions/runs/52172244261), all six jobs passed.
+
+- Tag build: the macOS job installed the signed `Wick.app.tar.gz` through the updater (`updater_install`): signature failures and a wrong signed version were rejected, then 0.9.2 installed for x86_64 and arm64.
+- Draft: 20/20 checksums OK. Provenance verified for all 12 files, and the SBOM attestation for the DMG. `latest.json` is 0.9.2 with 13 platform entries, every URL on the v0.9.2 tag. `hdiutil verify` passed on the DMG.
+- Published 2026-12-28 08:49 UTC and marked latest. `releases/latest/download/latest.json` serves 0.9.2. The Homebrew workflow bumped the tap to 0.9.2; `node packaging/bump.mjs v0.9.2` updated the Scoop, winget, AUR and Flatpak files.
+- #84 and #82 passed every check on their own branches except the queued macOS build; that build ran on #89, which carried both unchanged. The `main` build of the release commit was cancelled to free a macOS runner for the tag build of the same commit.
+
+Not checked: the DMG was not installed on a real Mac, so there is no `pmset -g assertions` check for this release. No Windows or Linux machine check. The owner's in-app update is pending.
+
 ## v0.9.1 — 2026-11-21
 
 Windows console `wick` ([#64](https://github.com/Abulkosim/wick/pull/64)), dependency updates ([#50](https://github.com/Abulkosim/wick/pull/50), [#58](https://github.com/Abulkosim/wick/pull/58)–[#61](https://github.com/Abulkosim/wick/pull/61)), the macOS updater check in tag builds ([#63](https://github.com/Abulkosim/wick/pull/63)); each green before merging. Release PR [#65](https://github.com/Abulkosim/wick/pull/65) green. Tag `v0.9.1`, CI run [44941706999](https://github.com/Abulkosim/wick/actions/runs/44941706999): every job passed first time, and the draft was created.
@@ -194,7 +236,7 @@ Checksums:
 
 ## v0.5.0 — 2026-10-27
 
-Tag `v0.5.0`, CI run [40483032343](https://github.com/Abulkosim/wick/actions/runs/40483032343): macOS universal, Windows x64 and the draft release passed; the browser job's first attempt stalled on Ubuntu's apt mirror (dpkg lock left behind) and passed on re-run. PR [#6](https://github.com/Abulkosim/wick/pull/6) checks passed before the merge; `main` run [](https://github.com/Abulkosim/wick/actions/runs/) passed before tagging.
+Tag `v0.5.0`, CI run [40483032343](https://github.com/Abulkosim/wick/actions/runs/40483032343): macOS universal, Windows x64 and the draft release passed; the browser job's first attempt stalled on Ubuntu's apt mirror (dpkg lock left behind) and passed on re-run. PR [#6](https://github.com/Abulkosim/wick/pull/6) checks passed before the merge; `main` run [40481906185](https://github.com/Abulkosim/wick/actions/runs/40481906185) passed before tagging.
 
 - Local suite (`scripts/check-all.sh`): all passed, now including the Raycast extension's tests and `ray build`.
 - Activity triggers: pure tests for rates, 32-bit wraps, resets, the 2-minute quiet period and validation. Live on this Mac: a 500 KB/s download made a 100 KB/s network trigger busy; spinning every core made a 30% CPU trigger busy (now a test). On the Windows runner, the `MIB_IF_ROW2` layout test and live `GetIfTable2`/`GetSystemTimes` reads passed.

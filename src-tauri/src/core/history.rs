@@ -10,7 +10,7 @@ pub const KEEP_DAYS: u64 = 30;
 pub const SHOWN_DAYS: u64 = 7;
 /// The page accepts up to 25 hours a day, the longest a local date can be.
 pub const MAX_MINUTES: u64 = 25 * 60;
-const DAY_MS: u64 = 86_400_000;
+const MAX_MS: u64 = MAX_MINUTES * 60_000;
 /// Windows keeps counting its monotonic clock through sleep, so a long silence between ticks
 /// (which come every 5 s while awake) is sleep there.
 const WINDOWS_GAP_MS: i64 = 120_000;
@@ -55,7 +55,8 @@ impl History {
                 .filter(|next| *next > cursor)
                 .unwrap_or(end)
                 .min(end);
-            *self.days.entry(date).or_default() += (next - cursor) as u64;
+            let total = self.days.entry(date).or_default();
+            *total = (*total + (next - cursor) as u64).min(MAX_MS);
             cursor = next;
         }
     }
@@ -107,7 +108,7 @@ impl History {
                 .iter()
                 .filter_map(|(date, ms)| {
                     let date = NaiveDate::parse_from_str(date, "%Y-%m-%d").ok()?;
-                    let ms = ms.as_u64().filter(|ms| *ms <= DAY_MS + 3_600_000)?;
+                    let ms = ms.as_u64().filter(|ms| *ms <= MAX_MS)?;
                     Some((date, ms))
                 })
                 .collect(),
@@ -240,6 +241,8 @@ mod tests {
         );
         let today = date("2026-10-26");
         assert_eq!(history.recent(today, 1)[0].minutes, MAX_MINUTES as u32);
+        let restored = History::from_json(history.to_json()).unwrap();
+        assert_eq!(restored.recent(today, 1)[0].minutes, MAX_MINUTES as u32);
     }
 
     #[test]

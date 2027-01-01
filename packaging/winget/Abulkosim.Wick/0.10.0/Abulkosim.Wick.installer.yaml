@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
 
 PackageIdentifier: Abulkosim.Wick
-PackageVersion: 0.9.1
+PackageVersion: 0.10.0
 InstallerType: nullsoft
 Scope: user
 InstallerSwitches:
@@ -10,10 +10,10 @@ InstallerSwitches:
 UpgradeBehavior: install
 Protocols:
   - wick
-ReleaseDate: 2026-11-21
+ReleaseDate: 2027-01-01
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/Abulkosim/wick/releases/download/v0.9.1/Wick_0.9.1_x64-setup.exe
-    InstallerSha256: 6C120F99B46FED27C147B3A88A9AA71DA4EE3F7EE6FFDF9532F7197E24828386
+    InstallerUrl: https://github.com/Abulkosim/wick/releases/download/v0.10.0/Wick_0.10.0_x64-setup.exe
+    InstallerSha256: 39F9F01FA882AC60CB663789745F6230FA3DC843DE01F32FC3E47B9AC53D2904
 ManifestType: installer
 ManifestVersion: 1.12.0

@@ -68,7 +68,7 @@ Where hooks run: under `codex exec`, the exec process (the hold's pid). In the T
 
 ## CLI
 
-The hook path must not start Tauri, print to stdout (Claude Code adds `UserPromptSubmit` stdout to the prompt), or fail the agent: it always exits 0 within 100 ms, and logs problems to stderr only with `WICK_DEBUG=1`.
+The hook path must not start Tauri, print to stdout (Claude Code adds `UserPromptSubmit` stdout to the prompt), or fail the agent: it returns 0 even on a hook error and logs problems to stderr only with `WICK_DEBUG=1`. Wick aims for 100 ms but sets no deadline while reading input.
 
 - `wick hook claude` reads hook JSON from stdin (at most 1 MB).
 - `wick hook codex [json]` reads hook JSON from stdin. A `notify` payload as the last argument (`agent-turn-complete` → waiting) is still understood, but Connect doesn't use it.
@@ -78,7 +78,7 @@ The hook path must not start Tauri, print to stdout (Claude Code adds `UserPromp
 
 ## App
 
-- Read `agents/` on every trigger tick (5 s) and when the popover opens. Working holds keep the computer awake like a trigger, after the triggers themselves, and not while the battery guard applies. The hold phrase (`heldBy`): "Claude Code works", or "2 agents work" for more than one; the popover shows "While Claude Code works" and the project in the Agents card, and a screen reader hears "Awake while Claude Code works in wick".
+- Read `agents/` on every trigger tick (5 s) and when the popover opens. Working holds keep the computer awake like a trigger, after the triggers themselves, and not while the battery guard applies. The hold phrase (`heldBy`): "Claude Code works", or "2 agents work" for more than one; the popover shows "While Claude Code works" and the project in the Agents list, and a screen reader hears "Awake while Claude Code works in wick".
 - The ticker stays at 5 s while holds exist, or while agents are on and the `agents/` folder exists. Connect makes the folder, so the first hook is seen within 5 s. Without it (`wick hold` before any connect) the first hold can wait for the idle tick, up to a minute.
 - Stop with no session pauses working holds until they stop working: "Paused until Claude Code finishes", or "the agents finish". Resume clears the pause. Saving triggers keeps agent pauses (keys `agent:<id>`, which no trigger id can match).
 - Snapshot field `agents`: `[{ "id": "claude-<session>", "agent": "claude", "name": "Claude Code", "label": "wick", "state": "working", "since": 1794940846, "paused": false }]`, at most 16, working first then newest. `paused`: a Stop holds it off. `heldByAgents`: `heldBy` names agents, not a trigger; the frontend never rebuilds the phrase. Zod-validated like every payload.
@@ -91,7 +91,7 @@ Settings → Agents lists Claude Code and Codex: Connected / Not connected / Not
 
 - Connect shows what will change ("Adds hooks to ~/.claude/settings.json. The file is backed up first.") and asks first.
 - Writes the absolute path of the running Wick binary (`"<exe>" hook claude`) for each event above. Keeps every other key and hook, key order and 2-space indent. Backs the file up once to `settings.json.wick-backup` before the first change. Running it twice changes nothing.
-- Disconnect removes only Wick's entries (command contains ` hook claude` and ends in a Wick binary path).
+- Disconnect removes only Wick's entries. The command must run a Wick binary and end in `hook claude` or `hook codex`.
 - Shows "Reconnect" when the recorded binary path no longer exists (app moved).
 - A file that isn't valid JSON is left alone, with an error naming the file.
 

@@ -24,7 +24,7 @@ Confirmed issues are fixed in a new release. The advisory is published after the
 
 ## Automated checks
 
-Every push to `main`, every pull request, and a weekly schedule run `cargo audit`, `cargo deny` (advisories, licenses, bans, sources; see `src-tauri/deny.toml`), and `pnpm audit --prod --audit-level high`. OpenSSF Scorecard runs on `main` and weekly. Release builds carry signed build provenance and SBOM attestations; verify them with `gh attestation verify <file> --repo Abulkosim/wick`.
+Every push to `main`, every pull request, and a weekly schedule run `cargo audit`, `cargo deny` (advisories, licenses, bans, sources; see `src-tauri/deny.toml`), and `pnpm audit --audit-level high` including dev dependencies. The Raycast check runs `npm audit --omit=dev --json` through `scripts/npm-audit.mjs`. Both JavaScript checks use the exceptions in `pnpm-workspace.yaml`. OpenSSF Scorecard runs on `main` and weekly. Release builds carry signed build provenance and SBOM attestations; verify them with `gh attestation verify <file> --repo Abulkosim/wick`.
 
 ## Scope
 

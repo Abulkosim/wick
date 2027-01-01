@@ -1,13 +1,13 @@
 {
-    "version": "0.9.1",
+    "version": "0.10.0",
     "description": "Keeps your computer awake, for a set time or while a command runs.",
     "homepage": "https://abulkosim.github.io/wick/",
     "license": "MIT",
     "notes": "Update Wick with: scoop update wick",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Abulkosim/wick/releases/download/v0.9.1/Wick_0.9.1_x64_en-US.msi",
-            "hash": "e758c496bb663e93a3630abfec7e7b7fde2954d7a66cb6476effb18fa66bd057"
+            "url": "https://github.com/Abulkosim/wick/releases/download/v0.10.0/Wick_0.10.0_x64_en-US.msi",
+            "hash": "01e3a1c62eafd744ac5996277c5b7fd24b1413a94289f5701e3c2ab8b8514b97"
         }
     },
     "extract_dir": "PFiles\\Wick",

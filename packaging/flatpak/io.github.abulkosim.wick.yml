@@ -29,8 +29,8 @@ modules:
     buildsystem: simple
     sources:
       - type: file
-        url: https://github.com/Abulkosim/wick/releases/download/v0.9.1/Wick_0.9.1_amd64.deb
-        sha256: b3c9a733f7e1abee3d278397c82ade26675243e4d9a64c13ba6cf3174e15a953
+        url: https://github.com/Abulkosim/wick/releases/download/v0.10.0/Wick_0.10.0_amd64.deb
+        sha256: fa2dec473b51ce7328957772754cff213e0949ec4bb5a2207f2c289bff842cbd
         dest-filename: wick.deb
         only-arches: [x86_64]
         x-checker-data:
@@ -40,8 +40,8 @@ modules:
           url-query: .assets[] | select(.name == "Wick_" + $version + "_amd64.deb") | .browser_download_url
           is-main-source: true
       - type: file
-        url: https://github.com/Abulkosim/wick/releases/download/v0.9.1/Wick_0.9.1_arm64.deb
-        sha256: 45c316fb0c6303fdd2b2b2d1fdcd7bc03d97f14a9afbdf276fdda258442aa726
+        url: https://github.com/Abulkosim/wick/releases/download/v0.10.0/Wick_0.10.0_arm64.deb
+        sha256: 705b4ce3f709813cc90eda6aea6afe5eb1eec0d0907688544d13994747db4e92
         dest-filename: wick.deb
         only-arches: [aarch64]
         x-checker-data:
