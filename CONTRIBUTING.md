@@ -35,6 +35,8 @@ Open the printed URL with `?demo=1`. Add `&theme=light` or `&theme=dark`, `&page
 
 `scripts/native-preview.mjs` renders the desktop popover at the height the app asks macOS for, over a light, dark or transparent backdrop, which is closer to the real window than the preview stage.
 
+`pnpm screenshots` (`scripts/screenshots.mjs`) retakes the README and site screenshots and the social image from the preview. `pnpm demo:video` records the demo clip and needs ffmpeg.
+
 The running app also takes `wick start [minutes]` and `wick stop` from the command line, which is handy for checking `pmset -g assertions` (or `systemd-inhibit --list` on Linux). On Linux without a desktop, `xvfb-run -a dbus-run-session -- bash scripts/linux-smoke.sh path/to/wick` runs the same checks CI does.
 
 ### Linux from another computer
