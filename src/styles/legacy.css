@@ -1,178 +1,9 @@
-html,body,#app {
-  margin: 0;
-  min-width: 280px;
-  min-height: 100%;
-  width: 100%;
-}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-.preview-stage {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: 32px 20px;
-  background: radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--stage),var(--accent) 10%),var(--stage) 70%);
-}
-.app-shell {
-  position: relative;
-  isolation: isolate;
-  width: 360px;
-  max-width: 100%;
-  height: 640px;
-  max-height: calc(100dvh - 64px);
-  padding-top: 8px;
-}
-.popover {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: var(--surface-translucent);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  backdrop-filter: blur(36px);
-  -webkit-backdrop-filter: blur(36px);
-}
-.popover-arrow {
-  position: absolute;
-  z-index: 1;
-  top: 3px;
-  left: calc(50% - 6px);
-  width: 12px;
-  height: 12px;
-  border-radius: 2px 0 0;
-  background: var(--surface);
-  transform: rotate(45deg);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-.desktop-stage {
-  padding: 0;
-  background: transparent;
-  display: block;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-}
-.desktop-stage .app-shell {
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  padding: 14px 6px 6px;
-}
-.desktop-stage .popover {
-  box-shadow: none;
-}
-.desktop-stage .popover-arrow {
-  top: 9px;
-}
-/* Linux has no common UI font and Debian's default is wide; ship Inter there. macOS and
-   Windows keep their system fonts, so the bundled files never load on them. */
-:root[data-platform=linux] {
-  font-family: "Inter Variable",Inter,"Adwaita Sans",Cantarell,Ubuntu,"Noto Sans",sans-serif;
-}
-:root[data-platform=windows] .desktop-stage .app-shell {
-  padding: 6px;
-}
-:root[data-platform=windows] .popover {
-  border-radius: 8px;
-}
-:root[data-platform=windows] .popover-arrow,:root[data-platform=linux] .popover-arrow {
-  display: none;
-}
-/* Linux windows are opaque (WebKitGTK leaves stale pixels in transparent ones), so the popover
-   fills the window edge to edge with a hairline instead of floating on a shadow. */
-:root[data-platform=linux] .desktop-stage .app-shell {
-  padding: 0;
-}
-:root[data-platform=linux] .popover {
-  border-radius: 0;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.app-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 23px 17px;
-  background: var(--surface-translucent);
-  flex-shrink: 0;
-  min-height: 50px;
-}
 .status-dot {
   height: 4px;
   width: 4px;
   background: var(--accent);
   border-radius: 50%;
   flex-shrink: 0;
-}
-.preview-ribbon {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 13px;
-  color: var(--secondary);
-  padding: 7px 12px;
-  background: var(--accent-soft);
-  letter-spacing: .15px;
-}
-.preview-ribbon>span:last-child {
-  margin-left: 3px;
-}
-.preview-dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--secondary);
-}
-.toast-message {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 38px;
-  z-index: 80;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 12px;
-  background: var(--ink);
-  color: var(--surface);
-  box-shadow: 0 4px 24px #0003;
-  border-radius: 8px;
-  line-height: 1.5;
-  font-size: 13px;
-}
-.toast-message>svg {
-  flex-shrink: 0;
-}
-.toast-message>span {
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-.toast-message .icon-button {
-  color: inherit;
-  width: 22px;
-  height: 22px;
-  margin: -3px -3px -3px 0;
-}
-.toast-message .icon-button:hover {
-  background: #8883;
-}
-.toast-error>svg {
-  color: var(--warning-soft);
-}
-.toast-enter-active,.toast-leave-active {
-  transition: opacity .18s,transform .18s;
-}
-.toast-enter-from,.toast-leave-to {
-  opacity: 0;
-  transform: translateY(5px);
 }
 .settings-view {
   display: flex;
@@ -253,95 +84,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
   margin-left: auto;
   font-size: 13px;
 }
-.app-shell.fit-content {
-  display: flex;
-  flex-direction: column;
-  height: auto;
-  max-height: min(640px,calc(100dvh - 64px));
-}
-.fit-content .popover {
-  flex: 0 1 auto;
-  height: auto;
-  min-height: 0;
-}
-.desktop-stage .app-shell.fit-content {
-  height: 100%;
-  max-height: none;
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation: none!important;
-    transition: none!important;
-    scroll-behavior: auto!important;
-  }
-}
-.popover-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px 16px 4px;
-  min-height: 0;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--track) transparent;
-  overscroll-behavior: contain;
-}
-.hero {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 2px 4px 10px 6px;
-}
-.hero-copy {
-  flex: 1;
-  min-width: 0;
-}
-.hero-title {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -.3px;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.hero-detail {
-  margin-top: 2px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--tertiary);
-  font-variant-numeric: tabular-nums;
-}
-.hero-action {
-  min-width: 68px;
-  padding: 8px 14px;
-  font-size: 13px;
-}
-.status-candle {
-  flex-shrink: 0;
-}
-.candle-outline {
-  fill: none;
-  stroke: color-mix(in srgb,var(--tertiary),transparent 55%);
-  stroke-width: 2.5;
-}
-.candle-outline.is-held {
-  stroke: var(--accent);
-}
-.candle-wick {
-  stroke: color-mix(in srgb,var(--tertiary),transparent 55%);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.candle-body {
-  fill: var(--accent);
-  transition: y .25s ease,height .25s ease;
-}
-.candle-flame {
-  fill: var(--flame);
-  transition: d .25s ease;
-}
 .card {
   background: var(--card);
   border-radius: 10px;
@@ -354,71 +96,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
   color: var(--secondary);
   margin-bottom: 10px;
 }
-.card-row {
-  margin-top: 0;
-  min-height: 0;
-}
-.card-row label {
-  font-weight: 500;
-}
-.card-row p {
-  margin-top: 1px;
-}
-.duration-grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 6px;
-}
-.duration-option {
-  min-height: 34px;
-  padding: 6px 4px;
-  border-radius: 7px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.duration-option:hover:not(:disabled) {
-  background: var(--hover);
-}
-.duration-option.selected,.duration-option.selected:hover:not(:disabled) {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--accent),transparent 55%);
-}
-.duration-option.editing {
-  background: var(--hover);
-}
-.duration-editor {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 10px;
-  padding-top: 11px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--secondary);
-}
-.duration-editor .button {
-  margin-left: auto;
-  gap: 5px;
-}
 .time-input {
   width: 128px;
   padding: 6px 8px;
   font-variant-numeric: tabular-nums;
-}
-.number-input {
-  width: 56px;
-  padding: 6px 8px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.unit {
-  margin-left: -3px;
-  color: var(--tertiary);
 }
 .error-note {
   display: flex;
@@ -436,33 +117,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 }
 .error-note strong {
   font-weight: 600;
-}
-.app-footer {
-  padding: 10px 12px 10px 22px;
-  min-height: 48px;
-  background: transparent;
-}
-.footer-note {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  flex: 1;
-  color: var(--tertiary);
-  font-size: 13px;
-}
-.footer-actions {
-  display: flex;
-  gap: 2px;
-  margin-left: auto;
-}
-.number-input {
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-.number-input::-webkit-inner-spin-button,.number-input::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
 }
 .theme-options {
   display: flex;
@@ -582,18 +236,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
   min-width: 132px;
   max-width: 140px;
 }
-@media(max-width:400px) {
-  .preview-stage {
-    display: block;
-    padding: 0;
-    background: transparent;
-    min-height: 100dvh;
-  }
-  .app-shell {
-    width: 100%;
-    padding: 8px 6px 6px;
-  }
-}
 .error-note .text-button {
   margin-top: 4px;
   padding: 0;
@@ -689,9 +331,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 }
 .threshold-options {
   margin: 8px 0 6px;
-}
-.hero-detail.is-notice {
-  color: var(--warning);
 }
 .card-heading {
   display: flex;
@@ -861,25 +500,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
     opacity: 1;
   }
 }
-.settings-button {
-  position: relative;
-}
-.settings-button .update-dot {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 1.5px var(--surface);
-}
-.footer-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .condition-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -917,17 +537,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
   width: auto;
   flex: 1;
   min-width: 0;
-}
-/* Without a tray Wick is an ordinary window: the title bar frames it. */
-:root[data-framed=true] .desktop-stage .app-shell {
-  padding: 0;
-}
-:root[data-framed=true] .popover {
-  border-radius: 0;
-  box-shadow: none;
-}
-:root[data-framed=true] .popover-arrow {
-  display: none;
 }
 .history-card {
   display: flex;
