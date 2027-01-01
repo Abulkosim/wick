@@ -2,6 +2,7 @@
 
 | Version | Date (UTC) | Changes |
 | --- | --- | --- |
+| [v0.10.0](changelogs/v0.10.0.md) | 2027-01-01 | Redrawn popover and Settings, status fixed at the top, keys shown on the controls. |
 | [v0.9.2](changelogs/v0.9.2.md) | 2026-12-28 | Fixes for History totals, recovered triggers and a stopped trigger coming back, security updates. |
 | [v0.9.1](changelogs/v0.9.1.md) | 2026-11-21 | `wick` in cmd and PowerShell on Windows. |
 | [v0.9.0](changelogs/v0.9.0.md) | 2026-11-21 | Awake while Claude Code or Codex works, `wick run`, Scoop. |
