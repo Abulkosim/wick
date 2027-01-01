@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { formatShortcut, recordShortcut } from '../../src/lib/shortcut.ts'
+import { formatShortcut, recordShortcut, shortcutKeys } from '../../src/lib/shortcut.ts'
 
 const key = (code: string, mods: Partial<{ ctrlKey: boolean; altKey: boolean; shiftKey: boolean; metaKey: boolean }> = {}) => ({ code, ctrlKey: false, altKey: false, shiftKey: false, metaKey: false, ...mods })
 
@@ -31,4 +31,11 @@ test('Windows and Linux spell modifiers out', () => {
   assert.equal(formatShortcut('Alt+Super+KeyW', 'mac'), '⌥⌘W')
   const plain = { code: 'KeyA', ctrlKey: false, altKey: false, shiftKey: true, metaKey: false }
   assert.deepEqual(recordShortcut(plain, 'linux'), { kind: 'error', message: 'Include Ctrl, Alt or Super.' })
+})
+
+test('splits a shortcut into key caps', () => {
+  assert.deepEqual(shortcutKeys('Alt+Super+KeyW'), ['⌥', '⌘', 'W'])
+  assert.deepEqual(shortcutKeys('Super+Shift+Space', 'mac'), ['⇧', '⌘', 'Space'])
+  assert.deepEqual(shortcutKeys('Control+Alt+KeyW', 'linux'), ['Ctrl', 'Alt', 'W'])
+  assert.deepEqual(shortcutKeys('Alt+Super+Enter', 'windows'), ['Alt', 'Win', 'Enter'])
 })

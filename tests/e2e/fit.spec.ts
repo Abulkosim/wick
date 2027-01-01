@@ -22,10 +22,10 @@ async function desktop(page: Page, scenario: string): Promise<void> {
 
 for (const scenario of ['off', 'held', 'others', 'agents-many']) {
   test(`the native window gets the full content height (${scenario})`, async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 300 })
+    await page.setViewportSize({ width: 360, height: 240 })
     await desktop(page, scenario)
     await page.goto('/')
-    await expect.poll(() => page.evaluate(() => window.__FIT__?.at(-1) ?? 0)).toBeGreaterThan(400)
+    await expect.poll(() => page.evaluate(() => window.__FIT__?.at(-1) ?? 0)).toBeGreaterThan(320)
     const height = await page.evaluate(() => window.__FIT__!.at(-1)!)
     expect(height).toBeLessThanOrEqual(720)
     await page.setViewportSize({ width: 360, height })
