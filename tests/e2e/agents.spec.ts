@@ -23,31 +23,49 @@ test('a working agent keeps the Mac awake and its time ticks', async ({ page }) 
   await expect(hero(page).getByRole('heading')).toHaveText('Awake')
   await expect(page.locator('.hero-detail')).toHaveText('While Claude Code works')
   await expect(page.getByRole('status')).toHaveText('Awake while Claude Code works in wick')
-  await expect(card(page).locator('.trigger-row')).toHaveText([/Claude Code · wick\s*Working · 12m/])
+  await expect(card(page).locator('.agent-row')).toHaveText([/Claude Code · wick\s*Working · 12m/])
   await page.clock.fastForward('01:00')
-  await expect(card(page).locator('.trigger-status')).toHaveText('Working · 13m')
+  await expect(card(page).locator('.agent-status')).toHaveText('Working · 13m')
 })
 
 test('several agents are counted and listed working first', async ({ page }) => {
   await page.goto('/?demo=1&state=agents-many')
   await expect(page.locator('.hero-detail')).toHaveText('While 2 agents work')
-  await expect(card(page).locator('.trigger-row')).toHaveText([/Claude Code · wick\s*Working · 12m/, /Codex · margin\s*Working · 1h 23m/, /Claude Code · site\s*Waiting for you/])
-  await expect(card(page).locator('.trigger-row.running')).toHaveCount(2)
+  await expect(card(page).locator('.agent-row')).toHaveText([/Claude Code · wick\s*Working · 12m/, /Codex · margin\s*Working · 1h 23m/, /Claude Code · site\s*Waiting for you/])
+  await expect(card(page).locator('.agent-row.running')).toHaveCount(2)
 })
 
 test('the rest of a long list opens and closes from the same button', async ({ page }) => {
   await page.goto('/?demo=1&state=agents-lots')
   const more = card(page).getByRole('button', { name: '3 more' })
-  await expect(card(page).locator('.trigger-row')).toHaveCount(3)
+  await expect(card(page).locator('.agent-row')).toHaveCount(3)
   await more.focus()
   await page.keyboard.press('Enter')
-  await expect(card(page).locator('.trigger-row')).toHaveCount(6)
+  await expect(card(page).locator('.agent-row')).toHaveCount(6)
   const fewer = card(page).getByRole('button', { name: 'Show fewer' })
   await expect(fewer).toBeFocused()
   await expect(fewer).toHaveAttribute('aria-expanded', 'true')
   await page.keyboard.press('Enter')
-  await expect(card(page).locator('.trigger-row')).toHaveCount(3)
+  await expect(card(page).locator('.agent-row')).toHaveCount(3)
   await expect(more).toBeFocused()
+})
+
+test('a long project name drops the status below the title instead of cutting it', async ({ page }) => {
+  await page.goto('/?demo=1&state=agents-many')
+  const rows = card(page).locator('.agent-row')
+  const layout = (index: number) => rows.nth(index).evaluate(row => {
+    const title = row.querySelector('.row-title')!.getBoundingClientRect()
+    const status = row.querySelector('.agent-status')!.getBoundingClientRect()
+    return { beside: status.left >= title.right && status.top < title.bottom, below: status.top >= title.bottom - 1, aligned: Math.abs(status.left - title.left) < 1, inside: status.right <= row.getBoundingClientRect().right }
+  })
+  expect(await layout(0)).toMatchObject({ beside: true, inside: true })
+  await page.evaluate(() => {
+    const demo = (window as unknown as { wickDemo: { state: () => { agents: { label: string }[] }; patch: (change: object) => void } }).wickDemo
+    demo.patch({ agents: demo.state().agents.map((agent, index) => index === 0 ? { ...agent, label: 'design-system-frontend' } : agent) })
+  })
+  await expect(rows.first()).toContainText('Claude Code · design-system-frontend')
+  expect(await layout(0)).toMatchObject({ below: true, aligned: true, inside: true })
+  expect(await layout(1)).toMatchObject({ beside: true })
 })
 
 test('an agent that starts after a Stop holds on its own', async ({ page }) => {
@@ -64,7 +82,7 @@ test('a waiting agent lets the Mac sleep', async ({ page }) => {
   await page.goto('/?demo=1&state=agents-waiting')
   await expect(hero(page).getByRole('heading')).toHaveText('Off')
   await expect(hero(page)).toContainText('Your Mac sleeps as usual.')
-  await expect(card(page).locator('.trigger-status')).toHaveText('Waiting for you')
+  await expect(card(page).locator('.agent-status')).toHaveText('Waiting for you')
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 })
 
@@ -72,7 +90,7 @@ test('agents are shown but don’t hold when the setting is off', async ({ page 
   await page.goto('/?demo=1&state=agents-off')
   await expect(hero(page).getByRole('heading')).toHaveText('Off')
   await expect(card(page)).toContainText('Agents don’t keep your Mac awake.')
-  await expect(card(page).locator('.trigger-row.running')).toHaveCount(0)
+  await expect(card(page).locator('.agent-row.running')).toHaveCount(0)
   await card(page).getByRole('button', { name: 'Turn on' }).click()
   await expect(hero(page)).toContainText('While Claude Code works')
   await expect(card(page).getByRole('button', { name: 'Turn on' })).toHaveCount(0)
