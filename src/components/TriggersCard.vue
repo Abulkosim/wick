@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
 import AppSelect from './ui/AppSelect.vue'
 import AppSwitch from './ui/AppSwitch.vue'
@@ -75,6 +75,20 @@ function label(trigger: Trigger): string {
   if (trigger.kind === 'display') return 'Stay awake while an external display is connected'
   if (trigger.kind === 'network' || trigger.kind === 'cpu') return `Stay awake while ${trigger.kind === 'network' ? 'the network' : 'the CPU'} is busy`
   return `Stay awake while ${trigger.name} is running`
+}
+
+// Choosing an app hands focus back to the picker; pass it on to Add so the next Enter finishes
+// the job. Waiting a task keeps the Enter that chose the app from also pressing Add.
+let picked = false
+watch(appPath, path => { picked = Boolean(path) })
+
+function passFocus(event: FocusEvent): void {
+  const picker = event.target
+  if (!(picker instanceof HTMLElement) || picker.getAttribute('role') !== 'combobox') return
+  if (event.type === 'focusout') { picked = false; return }
+  if (!picked) return
+  picked = false
+  setTimeout(() => { if (document.activeElement === picker) form.value?.querySelector<HTMLElement>('[type="submit"]')?.focus() })
 }
 
 function removeLabel(trigger: Trigger): string {
@@ -163,7 +177,7 @@ async function remove(id: string): Promise<void> {
           <AppSwitch :model-value="trigger.enabled" :aria-label="label(trigger)" :disabled="busy" @update:model-value="update(trigger.id, { enabled: $event })"/>
         </li>
       </ul>
-      <form v-if="adding" ref="form" class="trigger-form" @submit.prevent="add" @keydown.esc.stop.prevent="close">
+      <form v-if="adding" ref="form" class="trigger-form" @submit.prevent="add" @keydown.esc.stop.prevent="close" @focusin="passFocus" @focusout="passFocus">
         <div class="segmented trigger-kinds" role="radiogroup" aria-label="Trigger type" @keydown="moveRadio">
           <button v-if="isMac" type="button" role="radio" :aria-checked="kind === 'app'" :tabindex="kind === 'app' ? 0 : -1" @click="choose('app')"><AppIcon name="app" :size="14"/>App</button>
           <button type="button" role="radio" :aria-checked="kind === 'process'" :tabindex="kind === 'process' ? 0 : -1" @click="choose('process')"><AppIcon name="terminal" :size="14"/>Command</button>
