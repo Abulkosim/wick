@@ -61,7 +61,7 @@ async function setShortcut(shortcut: string | null): Promise<void> {
       <AppTooltip text="Back" :keys="['Esc']"><button class="icon-button" aria-label="Back to overview" @click="$emit('back')"><AppIcon name="back" :size="16"/></button></AppTooltip>
       <h1 class="popover-title">Settings</h1>
       <span class="spacer"/>
-      <span class="settings-autosave">Saves automatically</span>
+      <span class="settings-autosave" :class="{ 'is-warning': recovery }">{{ recovery ? 'Not saving' : 'Saves automatically' }}</span>
     </header>
     <div class="settings-content scroll">
       <div v-if="recovery" class="banner" role="alert">

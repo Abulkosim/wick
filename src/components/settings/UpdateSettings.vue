@@ -37,7 +37,7 @@ const action = computed(() => {
   if (props.state.kind === 'downloading') return progress.value === undefined ? 'Downloading…' : `${progress.value}% downloaded`
   if (props.state.kind === 'installing') return 'Installing…'
   if (props.busy) return 'Checking…'
-  return 'Check now'
+  return 'Check for updates'
 })
 function activate(): void {
   if (props.busy || props.demo) return
@@ -54,7 +54,7 @@ function activate(): void {
         <div class="row-copy"><div id="update-auto-label" class="row-title">Check for updates daily</div><p class="row-hint">Updates install only when you choose.</p></div>
         <AppSwitch aria-labelledby="update-auto-label" :model-value="autoCheck" :disabled="settingsBusy" @update:model-value="emit('autoCheck', $event)"/>
       </div>
-      <div class="row settings-row update-row">
+      <div class="row settings-row update-row" :class="{ 'is-error': state.kind === 'error' }">
         <div class="row-copy">
           <div class="row-title">Version {{ version }}</div>
           <p class="row-hint status settings-status update-message" :class="{ 'is-danger': state.kind === 'error' }" :role="state.kind === 'error' ? 'alert' : 'status'"><span v-if="dot" class="dot" :class="dot"/><span>{{ copy }}</span></p>

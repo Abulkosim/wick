@@ -15,6 +15,9 @@
   font-size: var(--text-sm);
   white-space: nowrap;
 }
+.settings-autosave.is-warning {
+  color: var(--warning);
+}
 .settings-content {
   display: flex;
   flex: 1;
@@ -232,6 +235,9 @@ div.banner-copy {
 }
 .update-action.button-primary[aria-disabled=true]:hover:not(:disabled) {
   background: var(--button);
+}
+.update-row.is-error > .row-copy {
+  flex-basis: 100%;
 }
 .update-progress {
   flex: 1 0 100%;

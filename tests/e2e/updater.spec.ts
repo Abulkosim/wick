@@ -117,7 +117,7 @@ for (const theme of ['light', 'dark']) {
     await expect(updates.getByRole('button')).toHaveText('Downloading…')
     await page.evaluate(() => window.__UPDATE_TEST__?.emit({ revision: 3, state: { kind: 'error', message: 'Couldn’t install this update. Check again to retry.' } }))
     await expect(updates.getByRole('alert')).toBeVisible()
-    await expect(updates.getByRole('button')).toHaveText('Check now')
+    await expect(updates.getByRole('button')).toHaveText('Check for updates')
     await info.attach(`updater-${theme}-error`, { body: await page.screenshot(), contentType: 'image/png' })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
