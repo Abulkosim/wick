@@ -309,7 +309,7 @@ The whole interface rebuilt on the design system Wick shares with Margin ([desig
   Verify: one command regenerates the images; each image looked at.
   - Done 2027-01-01: `pnpm screenshots` (`scripts/screenshots.mjs`) captures `activity`, `others` and Settings in light and dark from the demo bridge at 2x on a transparent stage (744 px wide, as before), copies the popover pair to `site/`, and renders `site/og.png` and `docs/images/social-preview.png`. `pnpm demo:video` re-recorded `demo.mp4` (1520×1360, 0.34 MB) and `demo.gif` (760 wide, 0.74 MB) with the ffmpeg on this machine.
   - Not retaken: `docs/images/tray/`, `icon.png` and `linux-xfce.png` are native captures. `linux-xfce.png` still shows the old look. 👤 Retake it on Xfce.
-- [ ] **12.7 Release v0.10.0.**
+- [x] **12.7 Release v0.10.0.**
   Verify: full release flow.
   - Prepared 2027-01-01 on Linux: version 0.10.0, changelog, and what ran locally in docs/verification.md. Not run: the native macOS, Windows and Linux builds, CI, the draft checks and the updater install test.
   - 👤 Open the build on a Mac before publishing: vibrancy, the arrow under the menu bar icon, and the tray candle next to the new popover were only seen in a browser.

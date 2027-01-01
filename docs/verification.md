@@ -25,6 +25,8 @@ Draft checked 2027-01-01 from Linux:
 - `latest.json` names 0.10.0, lists thirteen platform entries, carries this changelog as its notes, and every URL points at the `v0.10.0` release.
 - GitHub lists a build provenance attestation and an SPDX attestation for the DMG, the archive and both AppImages. `gh attestation verify` could not run: the machine's network does not reach the Sigstore trust root.
 
+Published 2027-01-01 19:08 UTC by the owner from the GitHub release page, marked latest. `node packaging/bump.mjs v0.10.0` moved the cask, Scoop, winget, AUR and Flatpak files to 0.10.0.
+
 Still not run:
 
 - Native checks: the popover on macOS (vibrancy, the arrow, the tray candle, `pmset -g assertions` from the installed DMG), on Windows and on Linux. The redesign was only seen in a browser; the CI smoke tests cover start, the assertion, status and stop on each platform.
