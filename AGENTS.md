@@ -4,7 +4,7 @@ You are building this from zero, as its owner-engineer. This file is the whole c
 
 The owner already shipped **Margin** (github.com/Abulkosim/margin), a Tauri menu-bar app that shows Claude/Codex usage. They love how it looks, reads and ships. This new app must feel like Margin's sibling: same styling, same tone, same taste, same changelog and release discipline. It is a separate project and a separate repo.
 
-Clone Margin read-only for reference: `git clone https://github.com/Abulkosim/margin ~/Documents/margin-ref`. Read `src/styles.css`, `src/design/controls.css`, `src/components/ui/*`, `docs/releasing.md`, `docs/verification.md`, `docs/plan.md`, `changelogs/`, `.github/workflows/`, `scripts/`, `README.md`, `site/`. Copy patterns and files freely. Never push to Margin.
+Clone Margin read-only for reference: `git clone https://github.com/Abulkosim/margin ~/Documents/margin-ref`. Read `docs/design.md`, `src/design/*`, `src/components/ui/*`, `docs/releasing.md`, `docs/verification.md`, `docs/plan.md`, `changelogs/`, `.github/workflows/`, `scripts/`, `README.md`, `site/`. Copy patterns and files freely. Never push to Margin.
 
 ## What and why
 
@@ -49,42 +49,21 @@ Decide everything else yourself. Don't ask the owner to pick between things you 
 
 Propose 3: short, memorable, one word, not "-ify", not "Awake"/"Caffeine"/"Amphetamine" clones. Check GitHub, Homebrew casks and the App Store for collisions. Pick one unless the owner objects.
 
-## Design: same family as Margin
+## Design: one system with Margin
 
-Margin's look is the spec. Port it, don't reinvent it.
-
-**Tokens (from Margin `src/styles.css`, use verbatim unless the owner picks a new accent):**
-
-```css
-:root {
-  font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --surface:#f5f6f1; --surface-translucent:rgba(247,248,243,.94); --card:#fff; --hover:#e9ede4;
-  --ink:#29322d; --secondary:#4d5c51; --tertiary:#59665c;
-  --accent:#6c886f; --accent-ink:#526d55; --accent-soft:#e5ece1; --track:#e7ece3;
-  --line:rgba(42,56,43,.075); --warning:#916128; --warning-soft:#f5edde; --danger:#a84d45;
-  --button:#354e3b; --button-ink:#f8fbf5; --focus:#7d9a7e;
-  --shadow:0 18px 70px -20px #1c32283d,0 1px 5px #22352a14;
-}
-:root[data-theme=dark] {
-  --surface:#1b201d; --surface-translucent:rgba(27,32,29,.95); --card:#242a26; --hover:#303831;
-  --ink:#e6ece5; --secondary:#b9c3bb; --tertiary:#a6b3a9;
-  --accent:#b8d1ba; --accent-ink:#b8d1ba; --accent-soft:#303e32; --track:#3a443b;
-  --line:rgba(219,236,221,.07); --warning:#d6b581; --warning-soft:#3b3529; --danger:#e0a39a;
-  --button:#b9d2ba; --button-ink:#243629; --focus:#b8d1ba;
-  --shadow:0 22px 80px -20px #0009,0 1px 5px #0004;
-}
-```
+Wick and Margin share one design system. [docs/design.md](docs/design.md) is the specification; the files it lists are identical in both repositories and pinned by `tests/unit/design.test.ts`. Change the system in both repositories or not at all.
 
 **Rules:**
-- Inter, 14px base, tight hierarchy, `font-variant-numeric: tabular-nums` on every number and countdown.
-- One accent. No borders where spacing or shadow does the job. Radii: popover 12px (mac), cards 10px, controls 6–8px.
-- Motion 150–250ms, `ease`, never bouncy. Bars and rings ease to value, countdowns tick, refresh is a pulse, not a spinner. Respect `prefers-reduced-motion`.
+- Neutral surfaces, colour only as a signal: green for on, amber for attention, red for failure, `--flame` for the candle and time left.
+- Inter, 13px base, tight hierarchy, tabular numbers everywhere.
+- Groups of rows with hairline dividers; no nested cards. Radii: popover 12px (mac), groups 10px, controls 6px.
+- Motion 120–280ms, never bouncy. Bars ease to value, countdowns tick, refresh is a pulse, not a spinner. Respect `prefers-reduced-motion`.
 - Dark and light both first-class. Follow OS, switchable in Settings.
-- Popover: translucent/vibrancy, frameless, anchored to the tray icon, hides on blur, **sizes to its content** (Margin has a `fit_popover` command + ResizeObserver; reuse it). Opens straight on the controls: no title block eating the top. Margin learned this in v0.5.1.
-- Visible focus ring (`--focus`, 2px, offset 3px). Full keyboard use. Labels for screen readers.
+- Popover: translucent/vibrancy, frameless, anchored to the tray icon, hides on blur, **sizes to its content**. Opens straight on the controls: no title block eating the top.
+- Visible focus ring (`--focus`, 2px, offset 2px). Full keyboard use. Labels for screen readers.
 - Empty, active, paused-by-condition, error and permission-needed states each designed.
-- Settings get the same care as the popover. Margin's Settings structure (General, Appearance, Notifications, Updates, sections with one-line hints, "Saves automatically") is the model.
-- Bar: a 2026 indie Mac app a designer shipped. Raycast, Linear, Arc, CleanShot, Ice. If a popover screenshot wouldn't get upvotes alone, it isn't done.
+- Settings get the same care as the popover: sections of rows with one-line hints, "Saves automatically".
+- Bar: a 2026 indie Mac app a designer shipped. If a popover screenshot wouldn't get upvotes alone, it isn't done.
 
 **Tray icon:** monochrome template on mac (alpha only, adapts to menu bar), legible at 16px, crisp on Retina. Suggested metaphor, to keep the family resemblance: Margin's ring. Hollow = off; ring that drains as a timed session runs down; full ring = indefinite; small dot = held by a trigger. Optional countdown text beside the icon. Decide and justify in one line.
 
@@ -112,7 +91,7 @@ Defaults matter: shipped defaults should be what most people want on first click
 ```
 src-tauri/src/core/{assertion,triggers,power,schedule,state}.rs
 src-tauri/src/{tray,commands}.rs
-src/{App.vue, styles.css, design/, components/, components/ui/, components/settings/, lib/}
+src/{App.vue, design/, styles/, components/, components/ui/, components/settings/, lib/}
 tests/unit, tests/e2e
 changelogs/, CHANGELOG.md, docs/{plan,research,verification,releasing,install}.md
 scripts/ (release checks, manifest, checksums — port Margin's)

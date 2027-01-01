@@ -124,11 +124,15 @@ gh attestation verify Wick_<version>_universal.dmg --repo Abulkosim/wick
 
 ## Updates
 
-If you installed with Scoop, use `scoop update wick`. Otherwise, Wick checks GitHub Releases for a new version once a day. Turn this off with **Check for updates daily** in **Settings → Updates**, or check by hand there. Installing is always your choice; Wick downloads, verifies and restarts only when you click install. A dot on the Settings gear means an update is waiting.
+If you installed with Scoop, use `scoop update wick`. Otherwise, Wick checks GitHub Releases for a new version once a day. Turn this off with **Check for updates daily** in **Settings → Updates**, or check by hand there. The same row shows the installed version. Installing is always your choice; Wick downloads, verifies and restarts only when you click install. A dot on the Settings gear means an update is waiting.
 
 Each update is signed with the project's update key, and Wick verifies the signature and version before installing. An altered or mismatched download is rejected and nothing is installed. Update signatures do not replace Apple's publisher signing, so a fresh manual install still shows the warnings above.
 
 Update checks send nothing about you. Wick has no telemetry. See [PRIVACY.md](../PRIVACY.md).
+
+## If settings can't be read
+
+If the settings file is damaged, Wick uses defaults. Settings shows **Not saving** and saves nothing until you click **Back up and reset**, which keeps the damaged file as `settings.json.bak-<time>` next to the new one.
 
 ## Uninstall
 

@@ -63,22 +63,22 @@ Builds are not signed with an Apple Developer ID or a Windows publisher certific
 
 Step by step, updates and uninstall: [docs/install.md](docs/install.md).
 
-Wick checks daily for updates, verifies the signature and installs only when you choose. If you installed with Scoop, use `scoop update wick` instead.
+Wick checks daily for updates, verifies the signature and installs only when you choose. Settings → Updates shows the installed version. If you installed with Scoop, use `scoop update wick` instead.
 
 ## What it does
 
 | | |
 | --- | --- |
-| **Sessions** | Until stopped, 15 min, 1 hour, 2 hours, until a time (rolls to tomorrow), or a custom length up to 7 days. **Add 15 min** extends a timed session. Time left stays right across sleep and in-app updates. |
+| **Sessions** | Until stopped, 15 min, 1 hour, 2 hours, until a time (rolls to tomorrow), or a custom length up to 7 days. Until and Custom open in place, with Cancel. **Add 15 min** extends a timed session. The status and Start or Stop stay at the top while the list scrolls, with a line for the time left. Time left stays right across sleep and in-app updates. |
 | **Menu** | Right-click the candle for 15 minutes, 1 hour, 2 hours, until stopped, or Stop. |
-| **Keys** | In the popover: 1, 2, 3 for the presets, 0 until stopped, S to start or stop, + to add 15 minutes. |
+| **Keys** | In the popover: 1, 2, 3 for the presets, 0 until stopped, S to start or stop, + to add 15 minutes. Arrow keys move between the durations. Esc cancels Until or Custom and goes back from Settings. ⌘, opens Settings and ⌘Q quits (Ctrl on Windows and Linux). Tooltips show the keys. |
 | **Display** | Keeps only the system awake by default. **Keep display on** also asks the system to keep the screen awake. |
 | **Triggers** | Stay awake while a command runs, while the network or CPU is busy (until it's quiet for 2 minutes), on power, or on a weekly schedule. Also while an app runs (Mac) or an external display is connected (Mac and Linux). With no manual session, Stop pauses active triggers until they end. |
 | **Also awake** | Lists other apps keeping your Mac or Linux computer awake and why. On Mac, this includes audio playback and `caffeinate` started by a tool. |
 | **Battery** | On battery power, stops below a level you choose (20% by default), and optionally in Low Power Mode. |
-| **Screen lock** | Optionally pauses while the screen is locked and resumes on unlock (Mac and Linux). |
+| **Screen lock** | Optionally pauses while the screen is locked and resumes on unlock (Mac and Linux). The candle has no flame while paused. |
 | **Lid** | Warns "Closing the lid will sleep your Mac" when that is true, and stays quiet in clamshell mode. |
-| **Shortcut** | Record a global shortcut in Settings to start or stop from any app. On Wayland, bind `wick toggle` in your desktop settings. |
+| **Shortcut** | Record a global shortcut in Settings to start or stop from any app. If a shortcut can't be used or the system refuses it, Settings says so under the field. On Wayland, bind `wick toggle` in your desktop settings. |
 | **History** | "Awake today 3h 12m" with a bar per day for the last week. Kept on this computer for 30 days; turn it off or clear it in Settings → History. |
 | **Notifications** | "Session ended. Your Mac can sleep again." Turn on **When a trigger or agent ends** for messages like "Xcode quit. Your Mac can sleep again." |
 | **Automation** | `wick start`, `wick start 45`, `wick start 16:30`, `wick stop`, `wick toggle`, and `wick status` (JSON). Links: `wick://start?minutes=45`, `wick://start?until=16:30`, `wick://stop`, `wick://toggle`. |
@@ -140,7 +140,7 @@ No account, no telemetry, no analytics. Wick contacts GitHub Releases only to ch
 
 ## Develop
 
-Run from source, preview every state in a browser, and run the tests: [CONTRIBUTING.md](CONTRIBUTING.md). Wick's design follows its sibling, [Margin](https://github.com/Abulkosim/margin).
+Run from source, preview every state in a browser, and run the tests: [CONTRIBUTING.md](CONTRIBUTING.md). Wick shares its design system with [Margin](https://github.com/Abulkosim/margin): [docs/design.md](docs/design.md).
 
 ## License
 

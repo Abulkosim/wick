@@ -23,6 +23,7 @@ import type { StartRequest } from './lib/model'
 import { footerNote } from './lib/power'
 import { device, isMac, platform } from './lib/platform'
 import { isTyping, keyAction } from './lib/keys'
+import { shortcutKeys } from './lib/shortcut'
 
 const { state, loading, pending, message, now, demo, desktop, startSession, stopSession, extendSession, resumeTriggers, saveTriggers, runningApps, setDisplay, saveSettings, resetStore, clearHistory, agentConnections, connectAgent, disconnectAgent, hideWindow } = useWick()
 const query = new URLSearchParams(location.search)
@@ -49,6 +50,9 @@ const footer = computed(() => footerNote(state.value.power, state.value.lidSleep
 const ringFraction = computed(() => fraction(state.value.session, now.value))
 const extendedSession = ref<number | null>(null)
 const active = computed(() => activePreset(state.value.session, 'startedAt' in state.value.session && state.value.session.startedAt === extendedSession.value))
+const globalKeys = computed(() => placement.value.shortcuts && state.value.settings.shortcut ? shortcutKeys(state.value.settings.shortcut) : undefined)
+const commandKey = isMac ? '⌘' : 'Ctrl'
+const scrolled = ref(false)
 
 function extend(minutes: number): void {
   if ('startedAt' in state.value.session) extendedSession.value = state.value.session.startedAt
@@ -131,8 +135,9 @@ function acceptPlacement(payload: unknown): void {
 
 function syncSystemTheme(event: MediaQueryListEvent): void { systemDark.value = event.matches }
 function syncViewportWidth(): void { viewportWidth.value = window.innerWidth }
+function syncScrolled(): void { scrolled.value = (scroller.value?.scrollTop ?? 0) > 0 }
 
-watch([state, message, page], () => { void nextTick(observeFit) }, { deep: true })
+watch([state, message, page], () => { void nextTick(() => { observeFit(); syncScrolled() }) }, { deep: true })
 
 onMounted(async () => {
   media.addEventListener('change', syncSystemTheme)
@@ -170,53 +175,52 @@ onUnmounted(() => {
   <div :class="desktop && !demo ? 'desktop-stage' : 'preview-stage'">
     <div ref="shell" class="app-shell" :class="{ 'fit-content': page === 'overview' }">
       <div class="popover-arrow" :style="arrowStyle" aria-hidden="true"/>
-      <div ref="popover" class="popover">
+      <div ref="popover" class="popover" :class="{ 'has-footer': page === 'overview' }">
         <template v-if="page === 'overview'">
-        <main ref="scroller" class="popover-body">
-          <section class="hero" :class="{ active: on }">
-            <StatusCandle :fraction="ringFraction" :on="on" :held="held"/>
-            <p class="sr-only" role="status" aria-live="polite">{{ spoken }}</p>
-            <div class="hero-copy">
-              <h1 class="hero-title">{{ statusTitle }}</h1>
-              <p class="hero-detail" :class="{ 'is-notice': !on && !held && state.notice }">{{ statusDetail }}<template v-if="!on && !held && state.pausedBy"> · <button class="text-button inline-action" :disabled="busy" @click="resumeTriggers">Resume</button></template><template v-if="timed && !state.pausedByLock"> · <button class="text-button inline-action" :disabled="busy" @click="extend(15)">Add 15 min</button></template></p>
-            </div>
-            <AppTooltip v-if="held" :text="agentsHolding ? `Let it sleep until ${agentPause(state.agents)}` : 'Pause this trigger until it ends'"><button class="button hero-action" :disabled="busy" @click="stopSession">Stop</button></AppTooltip>
-            <button v-else-if="on" class="button hero-action" :disabled="busy" @click="stopSession">Stop</button>
-            <AppTooltip v-else :text="startHint"><button class="button button-primary hero-action" :disabled="busy" @click="startSession(startRequest)">Start</button></AppTooltip>
-          </section>
-          <div v-if="state.recovery" class="error-note" role="alert"><AppIcon name="alert" :size="16"/><div><p><strong>Settings could not be read.</strong> Wick is using defaults.</p><button class="text-button" @click="page = 'settings'">Review in Settings</button></div></div>
-          <div v-if="state.error" class="error-note" role="alert"><AppIcon name="alert" :size="16"/><p><strong>Could not keep your {{ device }} awake.</strong> {{ state.error }}</p></div>
-          <section class="card" aria-labelledby="duration-label">
-            <h2 id="duration-label" class="card-label">Keep awake for</h2>
+        <header class="hero" :class="{ 'is-timed': timed, 'is-scrolled': scrolled }">
+          <StatusCandle :fraction="ringFraction" :on="on" :held="held" :paused="state.pausedByLock"/>
+          <p class="sr-only" role="status" aria-live="polite">{{ spoken }}</p>
+          <div class="hero-copy">
+            <h1 class="hero-title">{{ statusTitle }}</h1>
+            <p class="hero-detail" :class="{ 'is-notice': !on && !held && state.notice }">{{ statusDetail }}<template v-if="!on && !held && state.pausedBy"> · <button class="hero-link" :disabled="busy" @click="resumeTriggers">Resume</button></template><template v-if="timed && !state.pausedByLock"> · <AppTooltip text="Extend this session" :keys="['+']"><button class="hero-link" aria-keyshortcuts="+" :disabled="busy" @click="extend(15)">Add 15 min</button></AppTooltip></template></p>
+          </div>
+          <AppTooltip v-if="held" :text="agentsHolding ? `Let it sleep until ${agentPause(state.agents)}` : 'Pause this trigger until it ends'"><button class="button hero-action" aria-keyshortcuts="S" :disabled="busy" @click="stopSession">Stop</button></AppTooltip>
+          <AppTooltip v-else-if="on" :text="`Let your ${device} sleep`" :keys="globalKeys"><button class="button hero-action" aria-keyshortcuts="S" :disabled="busy" @click="stopSession">Stop</button></AppTooltip>
+          <AppTooltip v-else :text="startHint" :keys="globalKeys"><button class="button button-primary hero-action" aria-keyshortcuts="S" :disabled="busy" @click="startSession(startRequest)">Start<kbd class="kbd" aria-hidden="true">S</kbd></button></AppTooltip>
+          <div class="time-left" aria-hidden="true"><span v-if="timed" :style="{ width: `${ringFraction * 100}%` }"/></div>
+        </header>
+        <main ref="scroller" class="popover-body scroll overview" @scroll.passive="syncScrolled">
+          <div v-if="state.recovery" class="banner note" role="alert"><AppIcon name="alert" :size="14"/><p class="note-copy"><strong>Settings could not be read.</strong> Wick is using defaults.</p><button class="text-button" @click="page = 'settings'">Review in Settings</button></div>
+          <div v-if="state.error" class="banner note note-danger" role="alert"><AppIcon name="alert" :size="14"/><p class="note-copy"><strong>Could not keep your {{ device }} awake.</strong> {{ state.error }}</p></div>
+          <section class="section" aria-labelledby="duration-label">
+            <div class="section-head"><h2 id="duration-label" class="section-label">Keep awake for</h2></div>
             <DurationPicker :active="active" :busy="busy" @start="startSession"/>
           </section>
           <AgentsCard v-if="state.agents.length" :agents="state.agents" :now="now" :enabled="state.settings.agents.enabled" :busy="busy" @enable="saveSettings({ ...state.settings, agents: { enabled: true } })"/>
           <OthersCard v-if="state.others.length" :others="state.others" :also="on || held"/>
           <TriggersCard :triggers="state.triggers" :running="state.running" :busy="busy" :save="saveTriggers" :load-apps="runningApps"/>
-          <section class="card">
-            <div class="setting-row card-row">
-              <div>
-                <label for="keep-display">Keep display on</label>
-                <p>The screen won’t dim or lock.</p>
+          <div class="group">
+            <div class="row display-row">
+              <div class="row-copy">
+                <label class="row-title" for="keep-display">Keep display on</label>
+                <p class="row-hint">The screen won’t dim or lock.</p>
               </div>
               <AppSwitch id="keep-display" :model-value="state.settings.keepDisplayOn" :disabled="busy" @update:model-value="setDisplay"/>
             </div>
-          </section>
+          </div>
           <HistoryCard v-if="state.settings.keepHistory && hasHistory(state.history)" :days="state.history"/>
         </main>
-        <footer class="app-footer">
-          <span class="footer-note"><template v-if="footer"><AppIcon :name="footer.icon" :size="15"/><span class="footer-text">{{ footer.text }}</span></template></span>
-          <div class="footer-actions">
-            <AppTooltip :text="updater.available.value ? 'Settings · update available' : 'Settings'"><button class="icon-button settings-button" :aria-label="updater.available.value ? 'Settings, update available' : 'Open settings'" @click="page = 'settings'"><AppIcon name="settings" :size="16"/><span v-if="updater.available.value" class="update-dot" aria-hidden="true"/></button></AppTooltip>
-            <AppTooltip :text="`Quit Wick · ${isMac ? '⌘Q' : 'Ctrl+Q'}`"><button class="icon-button" aria-label="Quit Wick" aria-keyshortcuts="Control+Q Meta+Q" @click="quit"><AppIcon name="power" :size="16"/></button></AppTooltip>
-          </div>
+        <footer class="popover-footer app-footer">
+          <span class="status footer-note"><template v-if="footer"><AppIcon :name="footer.icon" :size="14"/><span class="footer-text">{{ footer.text }}</span></template></span>
+          <AppTooltip :text="updater.available.value ? 'Settings · update available' : 'Settings'" :keys="[commandKey, ',']"><button class="icon-button settings-button" :aria-label="updater.available.value ? 'Settings, update available' : 'Open settings'" aria-keyshortcuts="Control+, Meta+," @click="page = 'settings'"><AppIcon name="settings" :size="16"/><span v-if="updater.available.value" class="update-dot" aria-hidden="true"/></button></AppTooltip>
+          <AppTooltip text="Quit Wick" :keys="[commandKey, 'Q']"><button class="icon-button" aria-label="Quit Wick" aria-keyshortcuts="Control+Q Meta+Q" @click="quit"><AppIcon name="power" :size="16"/></button></AppTooltip>
         </footer>
         </template>
         <SettingsPanel v-else :update-state="updater.state.value" :update-busy="updater.busy.value" :demo="demo" :settings="state.settings" :power="state.power" :recovered="state.recovered" :recovery="state.recovery" :busy="busy" :save="saveSettings" :reset="resetStore" :shortcuts="placement.shortcuts" :clear-history="clearHistory" :agent-bridge="{ list: agentConnections, connect: connectAgent, disconnect: disconnectAgent }" :history="state.history" @back="page = 'overview'" @check-update="updater.check" @install-update="updater.install"/>
-        <div v-if="demo" class="preview-ribbon"><span class="preview-dot"/>Interface preview<span>Sample data</span></div>
-        <Transition name="toast"><div v-if="message" class="toast-message" :class="{ 'toast-error': message.kind === 'error' }" :role="message.kind === 'error' ? 'alert' : 'status'"><AppIcon :name="message.kind === 'error' ? 'alert' : 'check'" :size="15"/><span>{{ message.text }}</span><button class="icon-button" aria-label="Dismiss message" @click="message = null"><AppIcon name="close" :size="13"/></button></div></Transition>
+        <Transition name="toast"><div v-if="message" class="toast toast-message" :class="{ 'toast-error': message.kind === 'error' }" :role="message.kind === 'error' ? 'alert' : 'status'"><AppIcon :name="message.kind === 'error' ? 'alert' : 'check'" :size="14"/><span>{{ message.text }}</span><button class="icon-button icon-button-small" aria-label="Dismiss message" @click="message = null"><AppIcon name="close" :size="13"/></button></div></Transition>
       </div>
     </div>
+    <p v-if="demo" class="preview-ribbon">Interface preview · Sample data</p>
   </div>
   </TooltipProvider>
 </template>

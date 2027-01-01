@@ -2,6 +2,26 @@
 
 What was checked for each release, newest first.
 
+## v0.10.0 — 2027-01-01
+
+The interface rebuilt on the design system shared with Margin, with new screenshots, docs and the version set to 0.10.0. Prepared on x86_64 Linux. Not tagged, built or published yet, and nothing here ran on a real Mac.
+
+- Locally (x86_64 Linux, Node 22): type check clean; unit tests 56/56; release-script tests 21/21; packaging tests 9/9; e2e 244/244 in Chromium. `node scripts/check-release.mjs v0.10.0` passed.
+- Rust: only the version changed. `cargo fmt --check` clean; `cargo metadata --locked` resolved 543 packages with `wick 0.10.0`, so `Cargo.lock` matches the manifest.
+- Screenshots: `pnpm screenshots` retook `popover-*`, `others-*` and `settings-*` in light and dark (744 px wide at 2x, transparent stage), the site's copies, `site/og.png` and `social-preview.png`; a second run gave the same bytes. `pnpm demo:video` re-recorded `demo.mp4` and `demo.gif` (19.6 s) with this machine's ffmpeg and libx264. Each image and frames of the clip were looked at.
+- Keys and states named in the changelog were checked in the preview and are covered by e2e: the fixed status and time-left line, arrow keys in the duration grid, S, + and 1/2/3/0, Until and Custom with Cancel, no flame while paused by lock, key caps and a refused shortcut in Settings, the version in Updates, and "Not saving".
+
+Not run here: Clippy and the Rust tests (no WebKitGTK development files on this machine), and e2e in WebKit (not installed). CI covers both.
+
+Pending:
+
+- CI on `main` and the tag build: macOS, Windows, Linux x64 and arm64 builds, their smoke tests, Clippy, Rust tests and WebKit e2e.
+- The draft release: checksums, provenance and SBOM attestations, `latest.json`, updater signatures.
+- The updater install test on the signed `Wick.app.tar.gz` and on both AppImages.
+- Native checks: the popover on macOS (vibrancy, the arrow, the tray candle, `pmset -g assertions`), on Windows and on Linux. None were run; the redesign was only seen in a browser.
+- 👤 Retake `docs/images/linux-xfce.png` on Xfce; it still shows the old look. Upload the new `docs/images/social-preview.png` in the repository settings.
+- 👤 Say "publish", then update the installed app in-app.
+
 ## v0.9.2 — 2026-12-28
 
 Four state fixes ([#84](https://github.com/Abulkosim/wick/pull/84)), dependency security updates ([#83](https://github.com/Abulkosim/wick/pull/83), [#88](https://github.com/Abulkosim/wick/pull/88)), docs and site corrections ([#82](https://github.com/Abulkosim/wick/pull/82)), release prep ([#89](https://github.com/Abulkosim/wick/pull/89)). Tag build: run [52172244261](https://github.com/Abulkosim/wick/actions/runs/52172244261), all six jobs passed.
