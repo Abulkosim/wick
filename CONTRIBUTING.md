@@ -98,7 +98,8 @@ src-tauri/src/
     linux/               D-Bus (portal, logind, ScreenSaver), /sys and /proc readers
 src/
   App.vue, components/   popover and settings
-  design/, styles.css    tokens and controls
+  design/                shared design system (docs/design.md)
+  styles/                app styles, one file per view
   lib/                   bridge, models, formatting, demo states
 tests/unit/, tests/e2e/
 ```
