@@ -7,7 +7,6 @@ import { customMinutes, parseClock, presets, shortDuration, start } from '../lib
 defineProps<{ active: string | null; busy: boolean }>()
 const emit = defineEmits<{ start: [request: StartRequest] }>()
 const columns = 3
-const hints: Record<string, string> = { '15m': 'Keep awake for 15 minutes', '1h': 'Keep awake for 1 hour', '2h': 'Keep awake for 2 hours' }
 const editor = ref<'until' | 'custom' | null>(null)
 const untilValue = ref('')
 const hours = ref<number | ''>(1)
@@ -89,7 +88,7 @@ function moveCell(event: KeyboardEvent): void {
 <template>
   <div class="group keypad">
     <div class="keypad-grid" role="group" aria-label="Keep awake for" @keydown="moveCell">
-      <AppTooltip v-for="(preset, index) in presets" :key="preset.id" :text="hints[preset.id] ?? ''" :keys="[String(index + 1)]">
+      <AppTooltip v-for="(preset, index) in presets" :key="preset.id" :text="`Keep awake for ${preset.label}`" :keys="[String(index + 1)]">
         <button class="duration-option" :aria-pressed="active === preset.id" :aria-keyshortcuts="String(index + 1)" :disabled="busy" @click="choose(preset.request)">{{ preset.label }}</button>
       </AppTooltip>
       <button ref="untilButton" class="duration-option" :aria-pressed="active === 'until'" :aria-expanded="editor === 'until'" aria-controls="duration-editor" :disabled="busy" @click="open('until')">Until…</button>

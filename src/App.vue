@@ -177,12 +177,12 @@ onUnmounted(() => {
       <div class="popover-arrow" :style="arrowStyle" aria-hidden="true"/>
       <div ref="popover" class="popover" :class="{ 'has-footer': page === 'overview' }">
         <template v-if="page === 'overview'">
-        <header class="hero" :class="{ active: on, 'is-timed': timed, 'is-scrolled': scrolled }">
+        <header class="hero" :class="{ 'is-timed': timed, 'is-scrolled': scrolled }">
           <StatusCandle :fraction="ringFraction" :on="on" :held="held" :paused="state.pausedByLock"/>
           <p class="sr-only" role="status" aria-live="polite">{{ spoken }}</p>
           <div class="hero-copy">
             <h1 class="hero-title">{{ statusTitle }}</h1>
-            <p class="hero-detail" :class="{ 'is-notice': !on && !held && state.notice }">{{ statusDetail }}<template v-if="!on && !held && state.pausedBy"> · <button class="hero-link" :disabled="busy" @click="resumeTriggers">Resume</button></template><template v-if="timed && !state.pausedByLock"> · <button class="hero-link" aria-keyshortcuts="+" :disabled="busy" @click="extend(15)">Add 15 min</button></template></p>
+            <p class="hero-detail" :class="{ 'is-notice': !on && !held && state.notice }">{{ statusDetail }}<template v-if="!on && !held && state.pausedBy"> · <button class="hero-link" :disabled="busy" @click="resumeTriggers">Resume</button></template><template v-if="timed && !state.pausedByLock"> · <AppTooltip text="Extend this session" :keys="['+']"><button class="hero-link" aria-keyshortcuts="+" :disabled="busy" @click="extend(15)">Add 15 min</button></AppTooltip></template></p>
           </div>
           <AppTooltip v-if="held" :text="agentsHolding ? `Let it sleep until ${agentPause(state.agents)}` : 'Pause this trigger until it ends'"><button class="button hero-action" aria-keyshortcuts="S" :disabled="busy" @click="stopSession">Stop</button></AppTooltip>
           <AppTooltip v-else-if="on" :text="`Let your ${device} sleep`" :keys="globalKeys"><button class="button hero-action" aria-keyshortcuts="S" :disabled="busy" @click="stopSession">Stop</button></AppTooltip>

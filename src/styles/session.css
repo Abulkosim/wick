@@ -46,7 +46,7 @@
 }
 .hero-action {
   flex: none;
-  min-width: 56px;
+  min-width: 72px;
 }
 .hero-action .kbd {
   margin-right: -3px;
