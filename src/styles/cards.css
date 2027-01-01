@@ -1,0 +1,281 @@
+/* Rows shared by the popover cards */
+.row-list > * + * {
+  border-top: 1px solid var(--line);
+}
+.agents-card .row-title,
+.others-card .row-title,
+.others-card .row-hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Triggers: a long name is cut before the rest of its sentence. */
+.trigger-sentence {
+  display: flex;
+  align-items: baseline;
+  height: 1.45em;
+  white-space: nowrap;
+}
+.trigger-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trigger-rest {
+  flex-shrink: 0;
+  white-space: pre;
+}
+.trigger-rest,
+.agent-place {
+  color: var(--secondary);
+  font-weight: var(--weight-regular);
+}
+.trigger-status {
+  display: flex;
+}
+.trigger-row.disabled .row-icon,
+.trigger-row.disabled .row-title,
+.trigger-row.disabled .trigger-rest {
+  color: var(--tertiary);
+}
+.trigger-remove {
+  margin-right: -4px;
+  opacity: 0;
+  transition: opacity var(--fast),background-color var(--fast),color var(--fast);
+}
+.trigger-row:hover .trigger-remove,
+.trigger-row:focus-within .trigger-remove {
+  opacity: 1;
+}
+@media (hover: none) {
+  .trigger-remove {
+    opacity: 1;
+  }
+}
+
+/* Adding a trigger */
+.trigger-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+.trigger-kinds {
+  display: grid;
+}
+.trigger-form .trigger-app {
+  width: 100%;
+  max-width: none;
+}
+.trigger-loading {
+  height: var(--control);
+  border-radius: var(--radius-sm);
+  background: var(--track);
+}
+.trigger-form > .row-hint {
+  padding: 0 2px;
+}
+.trigger-error {
+  padding: 0 2px;
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+.trigger-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-left: 2px;
+}
+.trigger-suggestions .row-hint {
+  margin-right: 2px;
+}
+.trigger-suggestions .button {
+  font-weight: var(--weight-regular);
+}
+.condition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.condition-option {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  color: var(--secondary);
+  text-align: left;
+  transition: background-color var(--fast),color var(--fast);
+}
+.condition-option:hover,
+.condition-option[aria-checked=true] {
+  color: var(--ink);
+}
+.condition-option[aria-checked=true] {
+  background: var(--hover);
+  font-weight: var(--weight-medium);
+}
+.condition-option:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.trigger-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: 2px;
+}
+.trigger-field-label {
+  color: var(--secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.trigger-field > .segmented {
+  flex: 1;
+  display: grid;
+}
+.schedule-times .text-input {
+  flex: 1;
+  min-width: 0;
+}
+.day-toggles {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: var(--space-1);
+}
+.day-toggle {
+  min-height: var(--control);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--fast),box-shadow var(--fast),color var(--fast);
+}
+.day-toggle:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.day-toggle[aria-pressed=true] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent);
+  color: var(--accent-ink);
+}
+.trigger-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: var(--space-1);
+}
+
+/* Agents: the status sits beside the title and drops below it when both do not fit. */
+.agent-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 10px;
+}
+.agent-copy .row-title {
+  min-width: 0;
+}
+.agent-status,
+.other-display {
+  flex-shrink: 0;
+}
+.agents-card.is-off .row-icon {
+  color: var(--tertiary);
+}
+.agents-more {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: var(--control);
+  padding: 0 10px 0 46px;
+  border-radius: 0;
+  color: var(--tertiary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--fast),color var(--fast);
+}
+.agents-more:last-child {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.agents-more:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.agents-more:focus-visible {
+  outline-offset: -2px;
+}
+.agents-more svg {
+  transition: transform var(--normal) var(--ease);
+}
+.agents-more[aria-expanded=true] svg {
+  transform: rotate(180deg);
+}
+
+/* Others */
+.other-copy {
+  margin: -2px -6px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+.other-display {
+  gap: 5px;
+}
+
+/* History */
+.history-card h2 {
+  font-weight: var(--weight-regular);
+}
+.history-today {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.3;
+}
+.history-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.history-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 12px;
+}
+.history-track {
+  position: relative;
+  display: block;
+  width: 6px;
+  height: 24px;
+}
+.history-bar {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb,var(--tertiary) 66%,var(--track));
+  transition: height var(--slow) var(--ease-out);
+}
+.history-day.zero .history-bar {
+  background: var(--track);
+}
+.history-day:hover .history-bar {
+  background: var(--secondary);
+}
+.history-day.today .history-bar {
+  background: var(--ink);
+}
+.history-initial {
+  color: var(--tertiary);
+  font-size: var(--text-xs);
+  line-height: 1;
+}
+.history-day.today .history-initial {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
