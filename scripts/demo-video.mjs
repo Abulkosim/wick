@@ -59,7 +59,7 @@ function stage(zoom) {
     .stage-note p { margin: 2px 0 0 }
     .stage-pointer { position: fixed; left: 0; top: 0; width: 22px; height: 30px; z-index: 40; pointer-events: none; transform-origin: 3px 3px; transition: scale .12s ease }
     .stage-pointer.down { scale: .86 }
-    .stage-cover { position: fixed; inset: 0; z-index: 50; background: #101611; opacity: 0; pointer-events: none; transition: opacity .2s ease }
+    .stage-cover { position: fixed; inset: 0; z-index: 50; background: #060607; opacity: 0; pointer-events: none; transition: opacity .2s ease }
     .stage-cover.shown { opacity: 1 }
   `
   const wifi = '<svg width="17" height="13" viewBox="0 0 17 13"><path fill="currentColor" d="M8.5 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A10.9 10.9 0 0 0 8.5.4 10.9 10.9 0 0 0 .8 3.5L2 4.8a9.2 9.2 0 0 1 6.5-2.6Zm0 3.6c1.5 0 2.9.6 3.9 1.6l1.3-1.3a7.3 7.3 0 0 0-10.4 0l1.3 1.3c1-1 2.4-1.6 3.9-1.6Zm0 3.6c.6 0 1.2.3 1.6.7L8.5 12.3 6.9 10.1c.4-.4 1-.7 1.6-.7Z"/></svg>'

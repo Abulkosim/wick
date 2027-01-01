@@ -56,7 +56,7 @@ The workflow refuses to replace assets on a published release. Never edit a publ
 
 ## Screenshots and social image
 
-When visible copy changes, refresh the README and site screenshots from the demo states, then render the social image from the site: `node scripts/og-image.mjs site/index.html site/og.png` and copy it to `docs/images/social-preview.png`. GitHub's social preview is uploaded by hand in the repository settings.
+When the interface or visible copy changes, run `pnpm screenshots` (`node scripts/screenshots.mjs`, or with a preview URL as its argument). It retakes `docs/images/popover-*.png`, `others-*.png` and `settings-*.png` and the site's copies from the demo states at 2x on a transparent stage, then renders the social image from the site with `scripts/og-image.mjs` and copies it to `docs/images/social-preview.png`. Look at each image before committing, and update the `height` of the site's images if the popover's height changed. `pnpm demo:video` records `docs/images/demo.mp4` and `demo.gif` again; it needs ffmpeg with libx264. GitHub's social preview is uploaded by hand in the repository settings.
 
 ## Homebrew
 

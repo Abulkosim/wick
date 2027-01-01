@@ -36,3 +36,11 @@ export function formatShortcut(value: string, on: Platform = platform): string {
   const plain = ({ Enter: 'Enter', Tab: 'Tab', Backspace: 'Backspace', Delete: 'Delete', Escape: 'Esc' } as Record<string, string>)[key] ?? label
   return [...held.map(name => words[on][name]), plain].join('+')
 }
+
+/** The same shortcut key by key, for key caps: `⌥` `⌘` `W` on a Mac, `Ctrl` `Alt` `W` elsewhere. */
+export function shortcutKeys(value: string, on: Platform = platform): string[] {
+  const text = formatShortcut(value, on)
+  if (on !== 'mac') return text.split('+')
+  const held = modifierOrder.filter(name => value.split('+').includes(name)).length
+  return [...text.slice(0, held), text.slice(held)]
+}

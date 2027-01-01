@@ -9,7 +9,7 @@ Written 2026-10-23 from [research.md](research.md) and the owner's answers. This
 - **v0.1 scope:** core + "while an app or process is running" + "who else is keeping your Mac awake" + lid hint.
 - **No closed-lid mode** (root + no helper under ad-hoc signing + heat risk). Show "Closing the lid will sleep your Mac" when that's true.
 - **No mouse-jiggle.** Not now, not as presence.
-- **Design:** Margin tokens verbatim, sage accent.
+- **Design:** one design system shared with Margin ([design.md](design.md)) since v0.10.0: neutral surfaces, colour only as a signal. Before that, Margin's tokens with a sage accent.
 - **Commits:** Conventional Commits, imperative, lowercase, with a body (what and why). No trailers, no AI attribution. Author `abulkosim <abulkasimkattaev@gmail.com>`.
 - **Assertions:** "System only" = `PreventUserIdleSystemSleep`; "Keep display on" = `PreventUserIdleDisplaySleep`. Named "Wick: <reason>" so `pmset -g assertions` reads plainly. Timed sessions also set `TimeoutSeconds` + `TimeoutActionRelease` as a backstop.
 - **Mark:** a candle, so Wick has its own identity next to Margin's ring (owner, 2026-10-23: same styling, unique branding). Tray template: unlit outline = off; lit candle that burns shorter = timed; full lit candle = until stopped; lit hollow candle = held by an app. App icon: sage candle with a warm flame on Margin's dark tile. One extra token, `--flame`, only for the flame. Optional countdown text beside the tray icon (v0.2).
@@ -283,6 +283,36 @@ Design in [agents.md](agents.md). Wick keeps the computer awake while coding age
 - [x] **11.11 Release v0.9.2.** Four state fixes (History totals, recovered triggers, a stopped trigger coming back, status write order) and the dependency security updates.
   Verify: full release flow.
   - Published 2026-12-28. Details in docs/verification.md.
+
+## Phase 12 — One design system → v0.10.0 ⛳
+
+The whole interface rebuilt on the design system Wick shares with Margin ([design.md](design.md)): neutral surfaces, colour only as a signal, groups of rows with hairline dividers. Every feature and behaviour is kept.
+
+- [x] **12.1 Shared design system.** Tokens, base, controls and components, one icon set, and the select, switch and tooltip, identical in both apps.
+  Verify: a unit test fails when the shared files differ from their recorded checksum; text meets 4.5:1 and state indicators 3:1 in light and dark.
+  - Done 2027-01-01: `src/design/` and `docs/design.md`; `tests/unit/design.test.ts` compares `scripts/design-checksum.mjs` with `src/design/CHECKSUM`. App styles live in `src/styles/`, one file per view, and use tokens and shared classes only; the old stylesheet is gone.
+  - Tertiary text was darkened to pass on hover fills, the muted history bars raised to 3:1, and reduced motion turns transitions off outright.
+- [x] **12.2 Popover shell and session controls.** A fixed header with the candle, status, one detail line and the one action; "Keep awake for" as one grid with the Until and Custom editors inside it.
+  Verify: e2e for each state, keys, arrow keys, the editors, the time-left line and scrolling; screenshots light + dark.
+  - The header keeps one height in every state with the time-left line on its lower edge, so Start and Stop don't move the controls, and it stays in view while the list scrolls.
+  - Arrow keys move between the six cells. Start shows S; the cells, Add 15 min, Settings and Quit show their keys in tooltips, and Start's tooltip shows the global shortcut once one is set. Until shows how long that is; Custom says why a length can't start; both have Cancel.
+  - The candle has no flame while the screen lock pauses a session. Recovery and error notes are banners; the preview ribbon sits outside the popover.
+- [x] **12.3 Triggers, agents, other apps, history.** Each a label and one group of rows.
+  Verify: e2e for each card's states and keyboard use; screenshots light + dark.
+  - Triggers are added inside the group; choosing an app moves focus to Add, and removing from the keyboard moves focus to the next row. "Display on" is its own marker in the other-apps rows. Long agent lists fold into the same group.
+- [x] **12.4 Settings.** Sections of rows: a title and a one-sentence hint on the left, one control on the right.
+  Verify: e2e for every control, the recorder's states, damaged and recovered settings, narrow windows; screenshots light + dark.
+  - The shortcut recorder shows key caps and marks a shortcut that can't be used or that the system refuses. Updates is one row with the installed version, its status and the action. The header says "Not saving" while a damaged settings file is in use.
+- [x] **12.5 Site.** The landing page on the same tokens, with light and dark captures side by side.
+  Verify: the page renders in light and dark and at phone width; `site/og.png` re-rendered.
+- [x] **12.6 Screenshots, demo clip and docs.** Every interface image retaken; README, install notes and this plan match the app.
+  Verify: one command regenerates the images; each image looked at.
+  - Done 2027-01-01: `pnpm screenshots` (`scripts/screenshots.mjs`) captures `activity`, `others` and Settings in light and dark from the demo bridge at 2x on a transparent stage (744 px wide, as before), copies the popover pair to `site/`, and renders `site/og.png` and `docs/images/social-preview.png`. `pnpm demo:video` re-recorded `demo.mp4` (1520×1360, 0.34 MB) and `demo.gif` (760 wide, 0.74 MB) with the ffmpeg on this machine.
+  - Not retaken: `docs/images/tray/`, `icon.png` and `linux-xfce.png` are native captures. `linux-xfce.png` still shows the old look. 👤 Retake it on Xfce.
+- [x] **12.7 Release v0.10.0.**
+  Verify: full release flow.
+  - Prepared 2027-01-01 on Linux: version 0.10.0, changelog, and what ran locally in docs/verification.md. Not run: the native macOS, Windows and Linux builds, CI, the draft checks and the updater install test.
+  - 👤 Open the build on a Mac before publishing: vibrancy, the arrow under the menu bar icon, and the tray candle next to the new popover were only seen in a browser.
 
 ## Later / maybe
 
