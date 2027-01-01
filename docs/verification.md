@@ -4,7 +4,7 @@ What was checked for each release, newest first.
 
 ## v0.10.0 — 2027-01-01
 
-The interface rebuilt on the design system shared with Margin, with new screenshots, docs and the version set to 0.10.0. Prepared on x86_64 Linux. Not tagged, built or published yet, and nothing here ran on a real Mac.
+The interface rebuilt on the design system shared with Margin, with new screenshots, docs and the version set to 0.10.0. Prepared on x86_64 Linux. Nothing here ran on a real Mac.
 
 - Locally (x86_64 Linux, Node 22): type check clean; unit tests 56/56; release-script tests 21/21; packaging tests 9/9; e2e 244/244 in Chromium. `node scripts/check-release.mjs v0.10.0` passed.
 - Rust: only the version changed. `cargo fmt --check` clean; `cargo metadata --locked` resolved 543 packages with `wick 0.10.0`, so `Cargo.lock` matches the manifest.
@@ -13,14 +13,25 @@ The interface rebuilt on the design system shared with Margin, with new screensh
 
 Not run here: Clippy and the Rust tests (no WebKitGTK development files on this machine), and e2e in WebKit (not installed). CI covers both.
 
-Pending:
+CI on `main` at `44d3703` passed: [Verify and build](https://github.com/Abulkosim/wick/actions/runs/53154158280) (frontend with Chromium and WebKit; macOS, Windows, Linux x64 and arm64 with Clippy, Rust tests, builds and smoke tests) and [Security](https://github.com/Abulkosim/wick/actions/runs/53154158303), after `zbus` 5.19.3 and `zvariant` 5.15.3 cleared RUSTSEC-2026-0740, -0741 and -0752. The macOS job's first attempt was cancelled after 15 minutes without a runner or a log; its one rerun passed.
 
-- CI on `main` and the tag build: macOS, Windows, Linux x64 and arm64 builds, their smoke tests, Clippy, Rust tests and WebKit e2e.
-- The draft release: checksums, provenance and SBOM attestations, `latest.json`, updater signatures.
-- The updater install test on the signed `Wick.app.tar.gz` and on both AppImages.
-- Native checks: the popover on macOS (vibrancy, the arrow, the tray candle, `pmset -g assertions`), on Windows and on Linux. None were run; the redesign was only seen in a browser.
+The [tag build](https://github.com/Abulkosim/wick/actions/runs/53173446541) for `v0.10.0` passed and created the draft. Its browser job ran 487 tests in Chromium and WebKit with 1 skipped and 0 failures. The updater install tests ran on the artifacts the build had just signed: `tests/updater_install.rs` on `Wick.app.tar.gz` on macOS, and `tests/updater_install_linux.rs` on each AppImage on Linux x64 and arm64 (1 passed each).
+
+Draft checked 2027-01-01 from Linux:
+
+- Twenty-two files: the DMG, `Wick.app.tar.gz`, the NSIS EXE, the MSI, AppImage, `.deb` and `.rpm` for x64 and arm64, nine `.sig` files, `latest.json`, `SHA256SUMS.txt` and `wick-0.10.0.sbom.spdx.json`.
+- `sha256sum -c SHA256SUMS.txt` passed for all twenty listed files. `Wick_0.10.0_universal.dmg` is `7f14545b9ac6602a2a5771731a1fb905c4b3e770b3e129306bf43f51ec574739`; `Wick.app.tar.gz` is `0c427a620de476213006dcfdcbb5f07f029976285f258777c209f9365eaefe12`.
+- `scripts/updater-signature.mjs` verified all nine signatures against the public key in `tauri.conf.json` and version 0.10.0, and rejected the archive with one bit changed and with version 9.9.9.
+- `latest.json` names 0.10.0, lists thirteen platform entries, carries this changelog as its notes, and every URL points at the `v0.10.0` release.
+- GitHub lists a build provenance attestation and an SPDX attestation for the DMG, the archive and both AppImages. `gh attestation verify` could not run: the machine's network does not reach the Sigstore trust root.
+
+Published 2027-01-01 19:08 UTC by the owner from the GitHub release page, marked latest. `node packaging/bump.mjs v0.10.0` moved the cask, Scoop, winget, AUR and Flatpak files to 0.10.0.
+
+Still not run:
+
+- Native checks: the popover on macOS (vibrancy, the arrow, the tray candle, `pmset -g assertions` from the installed DMG), on Windows and on Linux. The redesign was only seen in a browser; the CI smoke tests cover start, the assertion, status and stop on each platform.
 - 👤 Retake `docs/images/linux-xfce.png` on Xfce; it still shows the old look. Upload the new `docs/images/social-preview.png` in the repository settings.
-- 👤 Say "publish", then update the installed app in-app.
+- 👤 Update the installed app in-app.
 
 ## v0.9.2 — 2026-12-28
 
