@@ -51,7 +51,7 @@ Propose 3: short, memorable, one word, not "-ify", not "Awake"/"Caffeine"/"Amphe
 
 ## Design: one system with Margin
 
-Wick and Margin share one design system. [docs/design.md](docs/design.md) is the specification; the files it lists are identical in both repositories and pinned by `tests/unit/design.test.ts`. Change the system in both repositories or not at all.
+Wick, Margin and Weir share one design system. [docs/design.md](docs/design.md) is the specification; the files it lists are identical in all three repositories and pinned by `tests/unit/design.test.ts`. Change the system in all three repositories or not at all.
 
 **Rules:**
 - Neutral surfaces, colour only as a signal: green for on, amber for attention, red for failure, `--flame` for the candle and time left.
